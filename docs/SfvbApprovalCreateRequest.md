@@ -17,6 +17,7 @@
 | **item_preorder** | [**SfvbItemPreorderRequest**](SfvbItemPreorderRequest.md) |  | [optional] |
 | **item_preorder_children** | [**SfvbItemPreorderChildrenRequest**](SfvbItemPreorderChildrenRequest.md) |  | [optional] |
 | **item_pricing** | [**SfvbItemPricingRequest**](SfvbItemPricingRequest.md) |  | [optional] |
+| **item_translation_rows** | [**Array&lt;SfvbItemTranslationBatchRow&gt;**](SfvbItemTranslationBatchRow.md) | For item.translation_batch, exactly the rows the batch will send - the dry run&#39;s change rows, each with merchant_item_oid, field, language, text and current_sha256.  UltraCart keeps only their hash. | [optional] |
 | **item_variations** | [**SfvbItemVariationsRequest**](SfvbItemVariationsRequest.md) |  | [optional] |
 | **params** | [**SfvbApprovalParams**](SfvbApprovalParams.md) |  | [optional] |
 | **postcard_test_mail** | [**SfvbCommsTestPostcardRequest**](SfvbCommsTestPostcardRequest.md) |  | [optional] |
@@ -47,6 +48,7 @@ instance = UltracartClient::SfvbApprovalCreateRequest.new(
   item_preorder: null,
   item_preorder_children: null,
   item_pricing: null,
+  item_translation_rows: null,
   item_variations: null,
   params: null,
   postcard_test_mail: null,

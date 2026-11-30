@@ -438,8 +438,54 @@ Cancel an order on the UltraCart account, with the options in the request body. 
 
 ### Examples
 
+```ruby
+require 'ultracart_api'
+require_relative '../constants'
 
-(No example for this operation).
+# OrderApi.cancel_order_with_options() cancels an order, the same as cancel_order(), with the options in a request body.
+# An empty OrderCancelRequest behaves exactly like cancel_order().
+#
+# Options:
+# - reject_reason:          stored on the order when it is rejected without a refund (Accounts Receivable, Pre-order,
+#                           Quote or Hold), the same as the reject reason in the backend.  Reasons are configured at
+#                           Home -> Configuration -> Order Management -> Refund/Reject Reasons
+# - lock_self_ship_orders:  prevent the order from shipping during the refund process
+# - skip_refund_and_hold:   skip the refund and move the order to the Held Orders department
+#
+# Rejecting an order in Accounts Receivable:
+# - The customer is not emailed.
+# - A rejected auto order rebill leaves the auto order active, so it rebills on its next cycle.
+# - Rejecting the auto order's original order cancels the auto order, because the first payment never succeeded.
+#
+# Restrictions (the same as cancel_order()):
+# 1) Cannot cancel completed orders
+# 2) Cannot cancel already rejected orders
+# 3) Cannot cancel orders transmitted to fulfillment center
+# 4) Cannot cancel orders queued for distribution center transmission
+#
+# Requires SDK 4.1.260 or later.
+
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+
+order_id = 'DEMO-0009104436'
+
+begin
+  cancel_request = UltracartClient::OrderCancelRequest.new(reject_reason: 'Card declined')
+
+  api_response = order_api.cancel_order_with_options(order_id, cancel_request)
+
+  if api_response.error
+    puts "Developer Message: #{api_response.error.developer_message}"
+    puts "User Message: #{api_response.error.user_message}"
+    puts 'Order could not be canceled.'
+    exit
+  end
+
+  puts 'Order was canceled successfully.' if api_response.success
+rescue UltracartClient::ApiError => e
+  puts "Order could not be canceled due to an API error: #{e.response_body}"
+end
+```
 
 
 #### Using the cancel_order_with_options_with_http_info variant
@@ -3542,8 +3588,44 @@ Queues the update billing email to the customer on an order in Accounts Receivab
 
 ### Examples
 
+```ruby
+require 'ultracart_api'
+require_relative '../constants'
 
-(No example for this operation).
+# OrderApi.send_update_billing_email() emails the customer a link to update their billing information on an order
+# that is in Accounts Receivable.  It is the API version of the "Send Billing Update" button on the
+# Accounts Receivable Process Payment screen.  The email goes out within a minute.
+#
+# While the order is less than 7 days old, UltraCart sends a reminder every 2 days after this email.
+#
+# The call is refused (HTTP 400, raised as an UltracartClient::ApiError) when:
+# - the order is not in Accounts Receivable
+# - the order does not have a valid email address
+# - the update billing email is turned off for the account
+# - a StoreFront communication flow handles unprocessed payments for the order (the flow emails the customer instead)
+# - this method already sent the email for the order in the last 24 hours
+#
+# Requires SDK 4.1.260 or later.
+
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+
+order_id = 'DEMO-0009104436'
+
+begin
+  api_response = order_api.send_update_billing_email(order_id)
+
+  if api_response.error
+    puts "Developer Message: #{api_response.error.developer_message}"
+    puts "User Message: #{api_response.error.user_message}"
+    exit
+  end
+
+  puts 'Update billing email was queued.' if api_response.success
+rescue UltracartClient::ApiError => e
+  # The reason for a refusal is in the response body.
+  puts "Exception when calling OrderApi->send_update_billing_email: #{e.response_body}"
+end
+```
 
 
 #### Using the send_update_billing_email_with_http_info variant
