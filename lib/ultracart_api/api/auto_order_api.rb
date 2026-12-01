@@ -1234,6 +1234,90 @@ module UltracartClient
       return data, status_code, headers
     end
 
+    # Update an auto order item frequency
+    # Update the frequency of an existing auto order item.  Set fire_flow_trigger to true to fire the auto order frequency change flow trigger.  The item's last auto order step must repeat forever.  Returns the auto order based upon expansion 
+    # @param auto_order_oid [Integer] The auto order oid to update.
+    # @param auto_order_item_oid [Integer] The auto order item oid to update.
+    # @param auto_order_item_frequency_update_request [AutoOrderItemFrequencyUpdateRequest] Auto order item frequency update request
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :_expand The object expansion to perform on the result.  See documentation for examples
+    # @return [AutoOrderResponse]
+    def update_auto_order_item_frequency(auto_order_oid, auto_order_item_oid, auto_order_item_frequency_update_request, opts = {})
+      data, _status_code, _headers = update_auto_order_item_frequency_with_http_info(auto_order_oid, auto_order_item_oid, auto_order_item_frequency_update_request, opts)
+      data
+    end
+
+    # Update an auto order item frequency
+    # Update the frequency of an existing auto order item.  Set fire_flow_trigger to true to fire the auto order frequency change flow trigger.  The item&#39;s last auto order step must repeat forever.  Returns the auto order based upon expansion 
+    # @param auto_order_oid [Integer] The auto order oid to update.
+    # @param auto_order_item_oid [Integer] The auto order item oid to update.
+    # @param auto_order_item_frequency_update_request [AutoOrderItemFrequencyUpdateRequest] Auto order item frequency update request
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :_expand The object expansion to perform on the result.  See documentation for examples
+    # @return [Array<(AutoOrderResponse, Integer, Hash)>] AutoOrderResponse data, response status code and response headers
+    def update_auto_order_item_frequency_with_http_info(auto_order_oid, auto_order_item_oid, auto_order_item_frequency_update_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AutoOrderApi.update_auto_order_item_frequency ...'
+      end
+      # verify the required parameter 'auto_order_oid' is set
+      if @api_client.config.client_side_validation && auto_order_oid.nil?
+        fail ArgumentError, "Missing the required parameter 'auto_order_oid' when calling AutoOrderApi.update_auto_order_item_frequency"
+      end
+      # verify the required parameter 'auto_order_item_oid' is set
+      if @api_client.config.client_side_validation && auto_order_item_oid.nil?
+        fail ArgumentError, "Missing the required parameter 'auto_order_item_oid' when calling AutoOrderApi.update_auto_order_item_frequency"
+      end
+      # verify the required parameter 'auto_order_item_frequency_update_request' is set
+      if @api_client.config.client_side_validation && auto_order_item_frequency_update_request.nil?
+        fail ArgumentError, "Missing the required parameter 'auto_order_item_frequency_update_request' when calling AutoOrderApi.update_auto_order_item_frequency"
+      end
+      # resource path
+      local_var_path = '/auto_order/auto_orders/{auto_order_oid}/items/{auto_order_item_oid}/frequency'.sub('{' + 'auto_order_oid' + '}', CGI.escape(auto_order_oid.to_s)).sub('{' + 'auto_order_item_oid' + '}', CGI.escape(auto_order_item_oid.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'_expand'] = opts[:'_expand'] if !opts[:'_expand'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      header_params['X-UltraCart-Api-Version'] = @api_client.select_header_api_version()
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json; charset=UTF-8'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(auto_order_item_frequency_update_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'AutoOrderResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ultraCartOauth', 'ultraCartSimpleApiKey']
+
+      new_options = opts.merge(
+        :operation => :"AutoOrderApi.update_auto_order_item_frequency",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AutoOrderApi#update_auto_order_item_frequency\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Update an auto order item properties
     # Update an auto order item properties.  Returns the auto order based upon expansion 
     # @param auto_order_oid [Integer] The auto order oid to update.

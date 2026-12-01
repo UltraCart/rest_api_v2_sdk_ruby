@@ -20,6 +20,7 @@ All URIs are relative to *https://secure.ultracart.com/rest/v2*
 | [**pause_auto_order**](AutoOrderApi.md#pause_auto_order) | **PUT** /auto_order/auto_orders/{auto_order_oid}/pause | Pause auto order |
 | [**update_auto_order**](AutoOrderApi.md#update_auto_order) | **PUT** /auto_order/auto_orders/{auto_order_oid} | Update an auto order |
 | [**update_auto_order_item_add_ons**](AutoOrderApi.md#update_auto_order_item_add_ons) | **PUT** /auto_order/auto_orders/{auto_order_oid}/items/{auto_order_item_oid}/add_ons | Update an auto order item add ons |
+| [**update_auto_order_item_frequency**](AutoOrderApi.md#update_auto_order_item_frequency) | **PUT** /auto_order/auto_orders/{auto_order_oid}/items/{auto_order_item_oid}/frequency | Update an auto order item frequency |
 | [**update_auto_order_item_properties**](AutoOrderApi.md#update_auto_order_item_properties) | **PUT** /auto_order/auto_orders/{auto_order_oid}/items/{auto_order_item_oid}/properties | Update an auto order item properties |
 | [**update_auto_order_payment**](AutoOrderApi.md#update_auto_order_payment) | **PUT** /auto_order/auto_orders/{auto_order_oid}/payment | Update the payment information on an auto order |
 | [**update_auto_order_properties**](AutoOrderApi.md#update_auto_order_properties) | **PUT** /auto_order/auto_orders/{auto_order_oid}/properties | Update an auto order properties |
@@ -1551,6 +1552,62 @@ end
 | **auto_order_oid** | **Integer** | The auto order oid to update. |  |
 | **auto_order_item_oid** | **Integer** | The auto order item oid to update. |  |
 | **auto_order_add_ons_update_request** | [**AutoOrderAddonItemsUpdateRequest**](AutoOrderAddonItemsUpdateRequest.md) | Auto order add ons update request |  |
+| **_expand** | **String** | The object expansion to perform on the result.  See documentation for examples | [optional] |
+
+### Return type
+
+[**AutoOrderResponse**](AutoOrderResponse.md)
+
+### Authorization
+
+[ultraCartOauth](../README.md#ultraCartOauth), [ultraCartSimpleApiKey](../README.md#ultraCartSimpleApiKey)
+
+### HTTP request headers
+
+- **Content-Type**: application/json; charset=UTF-8
+- **Accept**: application/json
+
+
+## update_auto_order_item_frequency
+
+> <AutoOrderResponse> update_auto_order_item_frequency(auto_order_oid, auto_order_item_oid, auto_order_item_frequency_update_request, opts)
+
+Update an auto order item frequency
+
+Update the frequency of an existing auto order item.  Set fire_flow_trigger to true to fire the auto order frequency change flow trigger.  The item's last auto order step must repeat forever.  Returns the auto order based upon expansion 
+
+
+### Examples
+
+
+(No example for this operation).
+
+
+#### Using the update_auto_order_item_frequency_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<AutoOrderResponse>, Integer, Hash)> update_auto_order_item_frequency_with_http_info(auto_order_oid, auto_order_item_oid, auto_order_item_frequency_update_request, opts)
+
+```ruby
+begin
+  # Update an auto order item frequency
+  data, status_code, headers = api_instance.update_auto_order_item_frequency_with_http_info(auto_order_oid, auto_order_item_oid, auto_order_item_frequency_update_request, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <AutoOrderResponse>
+rescue UltracartClient::ApiError => e
+  puts "Error when calling AutoOrderApi->update_auto_order_item_frequency_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **auto_order_oid** | **Integer** | The auto order oid to update. |  |
+| **auto_order_item_oid** | **Integer** | The auto order item oid to update. |  |
+| **auto_order_item_frequency_update_request** | [**AutoOrderItemFrequencyUpdateRequest**](AutoOrderItemFrequencyUpdateRequest.md) | Auto order item frequency update request |  |
 | **_expand** | **String** | The object expansion to perform on the result.  See documentation for examples | [optional] |
 
 ### Return type

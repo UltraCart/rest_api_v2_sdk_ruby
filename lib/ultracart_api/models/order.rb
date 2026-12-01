@@ -114,6 +114,8 @@ module UltracartClient
     # UTM clicks.  The zero index is the most recent (last) UTM click
     attr_accessor :utms
 
+    attr_accessor :workflow_tags
+
     class EnumAttributeValidator
       attr_reader :datatype
       attr_reader :allowable_values
@@ -178,7 +180,8 @@ module UltracartClient
         :'summary' => :'summary',
         :'tags' => :'Tags',
         :'taxes' => :'taxes',
-        :'utms' => :'utms'
+        :'utms' => :'utms',
+        :'workflow_tags' => :'workflow_tags'
       }
     end
 
@@ -229,7 +232,8 @@ module UltracartClient
         :'summary' => :'OrderSummary',
         :'tags' => :'Array<OrderTag>',
         :'taxes' => :'OrderTaxes',
-        :'utms' => :'Array<OrderUtm>'
+        :'utms' => :'Array<OrderUtm>',
+        :'workflow_tags' => :'OrderWorkflowTags'
       }
     end
 
@@ -429,6 +433,10 @@ module UltracartClient
           self.utms = value
         end
       end
+
+      if attributes.key?(:'workflow_tags')
+        self.workflow_tags = attributes[:'workflow_tags']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -530,7 +538,8 @@ module UltracartClient
           summary == o.summary &&
           tags == o.tags &&
           taxes == o.taxes &&
-          utms == o.utms
+          utms == o.utms &&
+          workflow_tags == o.workflow_tags
     end
 
     # @see the `==` method
@@ -542,7 +551,7 @@ module UltracartClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [affiliates, auto_order, billing, buysafe, channel_partner, checkout, coupons, creation_dts, currency_code, current_stage, current_stage_histories, customer_profile, digital_order, edi, emails, exchange_rate, fraud_score, gift, gift_certificate, internal, items, language_iso_code, linked_shipment, marketing, merchant_id, order_id, payment, point_of_sale, properties, quote, refund_dts, refund_reason, reject_dts, reject_reason, salesforce, shipping, summary, tags, taxes, utms].hash
+      [affiliates, auto_order, billing, buysafe, channel_partner, checkout, coupons, creation_dts, currency_code, current_stage, current_stage_histories, customer_profile, digital_order, edi, emails, exchange_rate, fraud_score, gift, gift_certificate, internal, items, language_iso_code, linked_shipment, marketing, merchant_id, order_id, payment, point_of_sale, properties, quote, refund_dts, refund_reason, reject_dts, reject_reason, salesforce, shipping, summary, tags, taxes, utms, workflow_tags].hash
     end
 
     # Builds the object from hash
