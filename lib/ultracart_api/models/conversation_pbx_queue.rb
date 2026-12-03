@@ -107,6 +107,9 @@ module UltracartClient
     # If true, any calls in this queue are recorded
     attr_accessor :record_call
 
+    # If true, a call to this queue rings every available agent at the same time and the first to answer gets it. If false, agents are offered the call one at a time, longest idle first. Not allowed on a queue with an AI agent.
+    attr_accessor :ring_all_available_agents
+
     # Say text when a customer enters queue
     attr_accessor :say
 
@@ -193,6 +196,7 @@ module UltracartClient
         :'no_agent_available_say_voice' => :'no_agent_available_say_voice',
         :'play_audio_uuid' => :'play_audio_uuid',
         :'record_call' => :'record_call',
+        :'ring_all_available_agents' => :'ring_all_available_agents',
         :'say' => :'say',
         :'say_voice' => :'say_voice',
         :'twilio_taskrouter_workflow_sid' => :'twilio_taskrouter_workflow_sid',
@@ -245,6 +249,7 @@ module UltracartClient
         :'no_agent_available_say_voice' => :'String',
         :'play_audio_uuid' => :'String',
         :'record_call' => :'Boolean',
+        :'ring_all_available_agents' => :'Boolean',
         :'say' => :'String',
         :'say_voice' => :'String',
         :'twilio_taskrouter_workflow_sid' => :'String',
@@ -401,6 +406,10 @@ module UltracartClient
 
       if attributes.key?(:'record_call')
         self.record_call = attributes[:'record_call']
+      end
+
+      if attributes.key?(:'ring_all_available_agents')
+        self.ring_all_available_agents = attributes[:'ring_all_available_agents']
       end
 
       if attributes.key?(:'say')
@@ -734,6 +743,7 @@ module UltracartClient
           no_agent_available_say_voice == o.no_agent_available_say_voice &&
           play_audio_uuid == o.play_audio_uuid &&
           record_call == o.record_call &&
+          ring_all_available_agents == o.ring_all_available_agents &&
           say == o.say &&
           say_voice == o.say_voice &&
           twilio_taskrouter_workflow_sid == o.twilio_taskrouter_workflow_sid &&
@@ -755,7 +765,7 @@ module UltracartClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [ai_priority, ai_summary_enabled, ai_summary_instructions, ai_timeout_seconds, announce_queue_position, automatic_coach_agent_uuid, callback_announce_audio_uuid, callback_announce_say, callback_confirm_audio_uuid, callback_confirm_say, callback_enabled, callback_hours_only, callback_max_attempts, callback_max_offers, callback_max_pending, callback_offer_after_seconds, callback_offer_interval_seconds, callback_retry_delay_seconds, context_merchant_id, conversation_pbx_queue_uuid, conversation_voicemail_mailbox_uuid, hold_conversation_pbx_audio_uuid, max_hold_seconds, members, merchant_id, name, no_agent_available_play_audio_uuid, no_agent_available_say, no_agent_available_say_voice, play_audio_uuid, record_call, say, say_voice, twilio_taskrouter_workflow_sid, twilio_workspace_queue_sid, voicemail, wait_critical_seconds, wait_warning_seconds, wrap_up_seconds, zoho_desk_department_id, zoho_desk_ticket_enabled].hash
+      [ai_priority, ai_summary_enabled, ai_summary_instructions, ai_timeout_seconds, announce_queue_position, automatic_coach_agent_uuid, callback_announce_audio_uuid, callback_announce_say, callback_confirm_audio_uuid, callback_confirm_say, callback_enabled, callback_hours_only, callback_max_attempts, callback_max_offers, callback_max_pending, callback_offer_after_seconds, callback_offer_interval_seconds, callback_retry_delay_seconds, context_merchant_id, conversation_pbx_queue_uuid, conversation_voicemail_mailbox_uuid, hold_conversation_pbx_audio_uuid, max_hold_seconds, members, merchant_id, name, no_agent_available_play_audio_uuid, no_agent_available_say, no_agent_available_say_voice, play_audio_uuid, record_call, ring_all_available_agents, say, say_voice, twilio_taskrouter_workflow_sid, twilio_workspace_queue_sid, voicemail, wait_critical_seconds, wait_warning_seconds, wrap_up_seconds, zoho_desk_department_id, zoho_desk_ticket_enabled].hash
     end
 
     # Builds the object from hash

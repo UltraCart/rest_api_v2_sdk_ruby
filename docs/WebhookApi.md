@@ -35,7 +35,7 @@ require_relative '../constants'
 # You will need the webhook_oid to call this method.  Call getWebhooks() if you don't know your oid.
 # Returns status code 204 (No Content) on success
 
-webhook_api = UltracartClient::WebhookApi.new_using_api_key(Constants::API_KEY)
+webhook_api = UltracartClient::WebhookApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 webhook_oid = 123456789 # call getWebhooks if you don't know this.
 webhook_api.delete_webhook(webhook_oid)
 ```
@@ -106,7 +106,7 @@ require_relative '../constants'
 #
 # Returns status code 204 (No Content) on success
 
-webhook_api = UltracartClient::WebhookApi.new_using_api_key(Constants::API_KEY)
+webhook_api = UltracartClient::WebhookApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 webhook_url = "https://www.mywebiste.com/page/to/call/when/this/webhook/fires.php"
 webhook = UltracartClient::Webhook.new
@@ -165,8 +165,30 @@ Retrieves the available webhook event categories and events with backend-owned m
 
 ### Examples
 
+```ruby
+require 'ultracart_api'
+require_relative '../constants'
 
-(No example for this operation).
+# get_webhook_event_categories returns the catalog of webhook event categories and the events in each
+# category, with their OIDs, names, descriptions, available expansions and flags.  The catalog is
+# returned even if the merchant has no webhooks saved, so it is useful for building a "new webhook"
+# screen or for finding the event names to use with insert_webhook.
+#
+# This call takes no parameters and is read-only.
+
+webhook_api = UltracartClient::WebhookApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
+
+api_response = webhook_api.get_webhook_event_categories
+
+# api_response is a WebhookEventCategoriesResponse object.
+api_response.event_categories.each do |event_category|
+  puts "Category: #{event_category.event_category}"
+  puts "  available expansions: #{(event_category.available_expansions || []).join(', ')}"
+  (event_category.events || []).each do |event|
+    puts "  #{event.event_name}: #{event.event_description}"
+  end
+end
+```
 
 
 #### Using the get_webhook_event_categories_with_http_info variant
@@ -225,7 +247,7 @@ require_relative '../constants'
 # from the results of getWebhooks() and the request_id can be found from getWebhookLogSummaries().  see those examples
 # if needed.
 
-webhook_api = UltracartClient::WebhookApi.new_using_api_key(Constants::API_KEY)
+webhook_api = UltracartClient::WebhookApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 webhook_oid = 123456789 # call getWebhooks if you don't know this.
 request_id = '987654321'  # call getWebhookLogSummaries if you don't know this.
@@ -299,7 +321,7 @@ require_relative '../constants'
 
 # This example illustrates how to retrieve webhook log summaries.
 
-webhook_api = UltracartClient::WebhookApi.new_using_api_key(Constants::API_KEY)
+webhook_api = UltracartClient::WebhookApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 def get_summary_chunk(webhook_api, offset, limit)
   webhook_oid = 123456789 # if you don't know this, use getWebhooks to find your webhook, then get its oid.
@@ -406,7 +428,7 @@ require_relative '../constants'
 
 # This example illustrates how to retrieve all webhooks.
 
-webhook_api = UltracartClient::WebhookApi.new_using_api_key(Constants::API_KEY)
+webhook_api = UltracartClient::WebhookApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 def get_webhook_chunk(webhook_api, offset, limit)
   _sort = nil # default sorting is webhook_url, disabled, and those are also the two choices for sorting.
@@ -572,7 +594,7 @@ require_relative '../constants'
 # for syntax examples.  You'll need to apply the aws syntax against the UltraCart object models.  Contact UltraCart
 # support if you need assistance creating the proper ruler expression.
 
-webhook_api = UltracartClient::WebhookApi.new_using_api_key(Constants::API_KEY)
+webhook_api = UltracartClient::WebhookApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 webhook = UltracartClient::Webhook.new
 webhook.webhook_url = "https://www.mywebiste.com/page/to/call/when/this/webhook/fires.php"  # Must be HTTPS if customer related information is being delivered.
@@ -687,7 +709,7 @@ require_relative '../constants'
 #
 # You will need the webhook_oid to call this method.  Call getWebhooks() if you don't know your oid.
 
-webhook_api = UltracartClient::WebhookApi.new_using_api_key(Constants::API_KEY)
+webhook_api = UltracartClient::WebhookApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 webhook_oid = 123456789 # call getWebhooks if you don't know this.
 event_name = "item_update" # or "order_create", but for this sample, we want all items.
@@ -763,7 +785,7 @@ require_relative '../constants'
 # Updates a webhook on the account.  See insertWebhook.php for a complete example with field usage.
 # For this example, we are just updating the basic password.
 
-webhook_api = UltracartClient::WebhookApi.new_using_api_key(Constants::API_KEY)
+webhook_api = UltracartClient::WebhookApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # you should have stored this when you created the webhook.  If you don't know it, call getWebhooks and iterate through
 # them to find you target webhook (add useful comments to each webhook really helps in this endeavor) and get the

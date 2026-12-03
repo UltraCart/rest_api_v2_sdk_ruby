@@ -38,8 +38,40 @@ Attempts to rebill an auto order using the payment information already on the or
 
 ### Examples
 
+```ruby
+# attemptAutoOrderRebill attempts to rebill an auto order right now, using the payment information already
+# on the original order.  This is typically used after a rebill failed (for example a declined card) and the
+# customer has since resolved the problem.
+#
+# WARNING: this charges the customer.  It creates a rebill order when the charge succeeds.
+#
+# The attempt is refused if the auto order is scheduled to charge within the next five minutes, or if it was
+# already billed within the last 24 hours.  Both rules guard against double charging.
+# The call runs synchronously and may take some time while the payment gateway is contacted.
+# A declined card is NOT an API error.  Check rebill_attempted, rebill_success, rebill_order_id and
+# failure_reason on the response to learn what happened.
+#
+# If the card needs to be replaced first, see updateAutoOrderPayment (which can also attempt the rebill).
 
-(No example for this operation).
+require_relative '../constants'
+require 'ultracart_api'
+
+auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
+
+expand = "items" # see https://www.ultracart.com/api/#resource_auto_order.html for list
+auto_order_oid = 8864708 # use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+
+api_response = auto_order_api.attempt_auto_order_rebill(auto_order_oid, {:'_expand' => expand})
+
+puts "Rebill attempted: #{api_response.rebill_attempted}"
+puts "Rebill success: #{api_response.rebill_success}"
+if api_response.rebill_success
+  puts "Rebill order id: #{api_response.rebill_order_id}"
+else
+  puts "Failure reason: #{api_response.failure_reason}"
+end
+puts api_response.auto_order.inspect
+```
 
 
 #### Using the attempt_auto_order_rebill_with_http_info variant
@@ -100,7 +132,7 @@ Cancels a single item on an auto order identified by the original order id and t
 require_relative '../constants'
 require 'ultracart_api'
 
-auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY)
+auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 reference_order_id = "DEMO-12345678" # the UltraCart order id that placed the auto order
 original_item_id   = "ITEM001"       # the merchant item id on that original order
@@ -176,7 +208,7 @@ require_relative '../constants'
 # an auto order with no items, the original_order is used for shipping, billing, and payment information.
 # Once you have your empty auto order, add items to it and call updateAutoOrder.
 
-auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY)
+auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # see https://www.ultracart.com/api/#resource_auto_order.html for list
 expand = "items,items.future_schedules,original_order,rebill_orders"
@@ -253,7 +285,7 @@ require_relative '../constants'
 # an auto order with no items, the original_order is used for shipping, billing, and payment information.
 # Once you have your empty auto order, add items to it and call updateAutoOrder.
 
-auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY)
+auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # see https://www.ultracart.com/api/#resource_auto_order.html for list
 expand = "items,items.future_schedules,original_order,rebill_orders"
@@ -339,7 +371,7 @@ require_relative '../constants'
 
 # retrieves an auto_order given the auto_order_oid;
 
-auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY)
+auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # see https://www.ultracart.com/api/#resource_auto_order.html for list
 expand = "items,items.future_schedules,original_order,rebill_orders"
@@ -411,7 +443,7 @@ require_relative '../constants'
 #
 # It is doubtful that an UltraCart merchant will ever make use of this method.
 
-auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY)
+auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # These are the possible expansion values for auto orders.  This list is taken from www.ultracart.com/api/
 # and may become stale. Please review the master website when in doubt.
@@ -537,7 +569,7 @@ require_relative '../constants'
 
 # This example illustrates how to query an auto order when you know the original order id.
 
-auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY)
+auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # These are the possible expansion values for auto orders.  This list is taken from www.ultracart.com/api/
 # and may become stale. Please review the master website when in doubt.
@@ -666,7 +698,7 @@ require_relative '../constants'
 # text, an optional MyAccount alternate description, and whether the reason is
 # visible in MyAccount.
 
-auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY)
+auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 api_response = auto_order_api.get_auto_order_cancel_reasons
 
@@ -723,8 +755,29 @@ Retrieves email delivery records associated with the specified auto order.
 
 ### Examples
 
+```ruby
+# getAutoOrderEmails retrieves the email delivery records associated with an auto order.
+# Each record describes one email sent for the auto order: the recipient, subject, send date and
+# delivery details (delivered, opened, clicked, bounced or skipped, with the reason when available).
+#
+# This call is read-only.
+#
+# auto_order_oid: the unique identifier of the auto order.  Use getAutoOrdersByQuery or getAutoOrder to find it.
 
-(No example for this operation).
+require_relative '../constants'
+require 'ultracart_api'
+
+auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
+
+auto_order_oid = 8516476 # use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+
+api_response = auto_order_api.get_auto_order_emails(auto_order_oid)
+emails = api_response.emails
+
+emails.each do |email|
+  puts email.inspect
+end
+```
 
 
 #### Using the get_auto_order_emails_with_http_info variant
@@ -784,7 +837,7 @@ require_relative '../constants'
 # billing information on an auto order. This is the same url sent in the auto order update billing email.
 # Requires the auto_order_write permission, because the url carries a customer access token.
 
-auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY)
+auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 auto_order_oid = 123456789 # If you don't know the oid, use getAutoOrdersByQuery for retrieving auto orders
 
@@ -865,7 +918,7 @@ require_relative '../constants'
 # easier query method.  If you have multiple auto_order_oids and need the corresponding objects, consider
 # getAutoOrdersBatch() to reduce call count.
 
-auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY)
+auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 def get_auto_order_chunk(auto_order_api, offset, limit)
   expand = "items,original_order,rebill_orders"
@@ -1028,7 +1081,7 @@ require_relative '../constants'
 
 # This example illustrates how to retrieve auto orders when you have a list of auto_order_oid.
 
-auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY)
+auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # These are the possible expansion values for auto orders.  This list is taken from www.ultracart.com/api/
 # and may become stale. Please review the master website when in doubt.
@@ -1157,7 +1210,7 @@ require_relative '../constants'
 # This example illustrates how to retrieve auto orders and handle pagination.
 
 # Initialize the API
-auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY)
+auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 def get_auto_order_chunk(auto_order_api, offset, limit)
   # These are the possible expansion values for auto orders.  This list is taken from www.ultracart.com/api/
@@ -1359,7 +1412,7 @@ Completely pause an auto order
 require_relative '../constants'
 require 'ultracart_api'
 
-auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY)
+auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 expand = "items" # see https://www.ultracart.com/api/#resource_auto_order.html for list
 auto_order_oid = 123456789 # get an auto order and update it. There are many ways to retrieve an auto order.
@@ -1437,10 +1490,10 @@ Update an auto order on the UltraCart account.  To cancel an auto order, set ena
 
 require 'json'
 require 'ultracart_api'
+require_relative '../constants'
 
-simple_key = '109ee846ee69f50177018ab12f008a00748a25aa28dbdc0177018ab12f008a00'
 # ao is short for 'auto order', and is used heavily below.
-ao_api = UltracartClient::AutoOrderApi.new_using_api_key(simple_key, false, false)
+ao_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 email = 'test@test.com'
 
 
@@ -1523,8 +1576,44 @@ Update an auto order item add ons.  Returns the auto order based upon expansion
 
 ### Examples
 
+```ruby
+# updateAutoOrderItemAddOns updates the add on items attached to a single item of an auto order.
+# Add ons are additional items that ship along with the auto order item on upcoming rebills.
+# Returns the updated auto order, populated according to the expansion requested.
+#
+# Each add on item (AutoOrderAddonItem) has:
+#   item_id: the merchant item id of the add on item
+#   quantity: how many to include
+#   next_x_orders: how many upcoming rebills the add on is included in
+#   free_shipping: true to ship the add on for free
+#   arbitrary_unit_cost: optional unit cost override
+#   options: optional item options as label/value pairs (AutoOrderAddonItemOption)
+#
+# This changes the auto order.  The SDK docs do not say whether add ons left out of the request are kept,
+# so review the item's current add_ons with getAutoOrder first and send the complete list you want.
 
-(No example for this operation).
+require_relative '../constants'
+require 'ultracart_api'
+
+auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
+
+expand = "items" # see https://www.ultracart.com/api/#resource_auto_order.html for list
+auto_order_oid = 8864708 # use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+auto_order_item_oid = 136401110 # the auto_order_item_oid of the item within that auto order
+
+add_on_item = UltracartClient::AutoOrderAddonItem.new
+add_on_item.item_id = 'Bone'
+add_on_item.quantity = 1
+add_on_item.next_x_orders = 3
+add_on_item.free_shipping = false
+
+add_ons_request = UltracartClient::AutoOrderAddonItemsUpdateRequest.new
+add_ons_request.add_on_items = [add_on_item]
+
+api_response = auto_order_api.update_auto_order_item_add_ons(auto_order_oid, auto_order_item_oid, add_ons_request, {:'_expand' => expand})
+updated_auto_order = api_response.auto_order
+puts updated_auto_order.inspect
+```
 
 
 #### Using the update_auto_order_item_add_ons_with_http_info variant
@@ -1579,8 +1668,35 @@ Update the frequency of an existing auto order item.  Set fire_flow_trigger to t
 
 ### Examples
 
+```ruby
+# updateAutoOrderItemFrequency changes the rebill frequency of a single auto order item.
+#
+# frequency: the same values accepted by updateAutoOrder.  Use "Every..." with arbitrary_schedule_days
+#            for a custom number of days (for example every 60 days).
+# fire_flow_trigger: true fires the auto order frequency change flow trigger (StoreFront Communications),
+#            which can send the customer a frequency change email.  It only fires if the frequency changed.
+#
+# The item's auto order schedule must repeat forever (the last step is an item step with no repeat count).
+# Otherwise a 400 is returned.  Sending the current frequency is a no-op and fires nothing.
 
-(No example for this operation).
+require_relative '../constants'
+require 'ultracart_api'
+
+auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
+
+expand = "items" # see https://www.ultracart.com/api/#resource_auto_order.html for list
+auto_order_oid = 8864708 # use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+auto_order_item_oid = 136401110 # the auto_order_item_oid of the item within that auto order
+
+frequency_request = UltracartClient::AutoOrderItemFrequencyUpdateRequest.new
+frequency_request.frequency = 'Every...'
+frequency_request.arbitrary_schedule_days = 60
+frequency_request.fire_flow_trigger = true
+
+api_response = auto_order_api.update_auto_order_item_frequency(auto_order_oid, auto_order_item_oid, frequency_request, {:'_expand' => expand})
+updated_auto_order = api_response.auto_order
+puts updated_auto_order.inspect
+```
 
 
 #### Using the update_auto_order_item_frequency_with_http_info variant
@@ -1635,8 +1751,34 @@ Update an auto order item properties.  Returns the auto order based upon expansi
 
 ### Examples
 
+```ruby
+# updateAutoOrderItemProperties updates the properties (name/value pairs) on a single item of an auto order.
+# Item properties are custom data kept with the auto order item, for example a reference from an
+# external system.  Returns the updated auto order, populated according to the expansion requested.
+#
+# This changes the auto order.  The SDK docs do not say whether properties left out of the request are kept,
+# so review the item's current properties with getAutoOrder first and send the complete list you want.
 
-(No example for this operation).
+require_relative '../constants'
+require 'ultracart_api'
+
+auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
+
+expand = "items" # see https://www.ultracart.com/api/#resource_auto_order.html for list
+auto_order_oid = 8864708 # use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+auto_order_item_oid = 136401110 # the auto_order_item_oid of the item within that auto order
+
+property = UltracartClient::AutoOrderProperty.new
+property.name = 'engraving'
+property.value = 'Happy Birthday'
+
+properties_request = UltracartClient::AutoOrderPropertiesUpdateRequest.new
+properties_request.properties = [property]
+
+api_response = auto_order_api.update_auto_order_item_properties(auto_order_oid, auto_order_item_oid, properties_request, {:'_expand' => expand})
+updated_auto_order = api_response.auto_order
+puts updated_auto_order.inspect
+```
 
 
 #### Using the update_auto_order_item_properties_with_http_info variant
@@ -1691,8 +1833,52 @@ Updates the credit card on the original order behind an auto order, along with a
 
 ### Examples
 
+```ruby
+# updateAutoOrderPayment updates the credit card on the original order behind an auto order, along with any
+# rebills sitting in accounts receivable, and reactivates the auto order.
+#
+# Card data is accepted as hosted field tokens only.  Raw card numbers and card verification numbers are rejected.
+# Create the tokens with UltraCart Hosted Fields in the customer's browser.  Tokens are valid for two hours.
+#
+#   card_number_token: hosted field token for the credit card number
+#   card_verification_number_token: hosted field token for the CVV.  Required when the order has a vaulted
+#                                   card that must be re-vaulted.
+#   card_expiration_month: 1-12
+#   card_expiration_year: four digit year
+#   card_type: optional.  When the hosted field token carries the card type, the token wins.
+#   attempt_rebill: true to also attempt the rebill immediately.  Defaults to false.
+#
+# WARNING: this changes payment data, and with attempt_rebill=true it also charges the customer.
+# The rebill attempt runs synchronously and may take some time while the gateway is contacted.
+# A declined card is NOT an API error.  Check rebill_attempted, rebill_success, rebill_order_id and
+# failure_reason on the response.
 
-(No example for this operation).
+require_relative '../constants'
+require 'ultracart_api'
+
+auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
+
+expand = "items" # see https://www.ultracart.com/api/#resource_auto_order.html for list
+auto_order_oid = 8864708 # use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+
+payment_request = UltracartClient::AutoOrderPaymentUpdateRequest.new
+payment_request.card_number_token = 'replace_with_hosted_fields_card_number_token'
+payment_request.card_verification_number_token = 'replace_with_hosted_fields_cvv_token'
+payment_request.card_expiration_month = 12
+payment_request.card_expiration_year = 2030
+payment_request.card_type = 'VISA'
+payment_request.attempt_rebill = false
+
+api_response = auto_order_api.update_auto_order_payment(auto_order_oid, payment_request, {:'_expand' => expand})
+
+puts "Rebill attempted: #{api_response.rebill_attempted}"
+if api_response.rebill_attempted
+  puts "Rebill success: #{api_response.rebill_success}"
+  puts "Rebill order id: #{api_response.rebill_order_id}"
+  puts "Failure reason: #{api_response.failure_reason}"
+end
+puts api_response.auto_order.inspect
+```
 
 
 #### Using the update_auto_order_payment_with_http_info variant
@@ -1746,8 +1932,33 @@ Update an auto order properties.  Returns the auto order based upon expansion
 
 ### Examples
 
+```ruby
+# updateAutoOrderProperties updates the properties (name/value pairs) on an auto order.
+# Auto order properties are custom data kept with the auto order, for example a reference from an
+# external system.  Returns the updated auto order, populated according to the expansion requested.
+#
+# This changes the auto order.  The SDK docs do not say whether properties left out of the request are kept,
+# so review the current properties with getAutoOrder first and send the complete list you want.
 
-(No example for this operation).
+require_relative '../constants'
+require 'ultracart_api'
+
+auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
+
+expand = "properties" # see https://www.ultracart.com/api/#resource_auto_order.html for list
+auto_order_oid = 8864708 # use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+
+property = UltracartClient::AutoOrderProperty.new
+property.name = 'crm_customer_id'
+property.value = 'CRM-10001'
+
+properties_request = UltracartClient::AutoOrderPropertiesUpdateRequest.new
+properties_request.properties = [property]
+
+api_response = auto_order_api.update_auto_order_properties(auto_order_oid, properties_request, {:'_expand' => expand})
+updated_auto_order = api_response.auto_order
+puts updated_auto_order.inspect
+```
 
 
 #### Using the update_auto_order_properties_with_http_info variant
@@ -1811,7 +2022,7 @@ require_relative '../constants'
 # to update to achieve your desired change, contact UltraCart support.  Better to ask and get it right than to
 # make a bad assumption and corrupt a thousand auto orders.  UltraCart support is ready to assist.
 
-auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY)
+auto_order_api = UltracartClient::AutoOrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # The _async parameter is what it seems.  True if async.
 # The max records allowed depends on the async flag.  Synch max is 20, Asynch max is 100.

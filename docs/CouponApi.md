@@ -40,7 +40,7 @@ Delete a coupon on the UltraCart account.
 require_relative '../constants'
 require 'ultracart_api'
 
-coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY)
+coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 coupon_oid = 123456789
 
 coupon_api.delete_coupon(coupon_oid)
@@ -100,7 +100,7 @@ Delete coupons on the UltraCart account.
 require_relative '../constants'
 require 'ultracart_api'
 
-coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY)
+coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 merchant_code = '10OFF'
 delete_request = UltracartClient::CouponDeletesRequest.new
 delete_request.coupon_codes = [merchant_code]
@@ -165,7 +165,7 @@ require 'ultracart_api'
 # This method is useful if you have the coupons stored in your own system along with their coupon_oids.  If not,
 # just use delete_coupons_by_code()
 
-coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY)
+coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 delete_request = UltracartClient::CouponDeletesRequest.new
 delete_request.coupon_oids = [1234567, 2345678, 3456789]
 
@@ -226,7 +226,7 @@ Determines if a coupon merchant code already exists.
 require_relative '../constants'
 require 'ultracart_api'
 
-coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY)
+coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 merchant_code = '10OFF'
 
 api_response = coupon_api.does_coupon_code_exist(merchant_code)
@@ -289,7 +289,7 @@ Generate one time codes for a coupon
 require_relative '../constants'
 require 'ultracart_api'
 
-coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY)
+coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 coupon_oid = 12345678  # if you don't know your coupon_oid, use generate_one_time_codes_by_merchant_code.  same results
 
 codes_request = UltracartClient::CouponCodesRequest.new
@@ -356,7 +356,7 @@ Generate one time codes by merchant code
 require_relative '../constants'
 require 'ultracart_api'
 
-coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY)
+coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 coupon_oid = 12345678  # if you don't know your coupon_oid, use generate_one_time_codes_by_merchant_code.  same results
 
 codes_request = UltracartClient::CouponCodesRequest.new
@@ -429,7 +429,7 @@ require 'ultracart_api'
     See: https://ultracart.atlassian.net/wiki/spaces/ucdoc/pages/1376525/Coupons#Coupons-Navigation
 =end
 
-coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY)
+coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 api_response = coupon_api.get_auto_apply
 
 puts 'These are the subtotal levels:'
@@ -495,7 +495,7 @@ Retrieves a single coupon using the specified coupon profile oid.
 require_relative '../constants'
 require 'ultracart_api'
 
-coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY)
+coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 coupon_oid = 123456789
 
 # coupons do not have expansions
@@ -559,7 +559,7 @@ Retrieves a single coupon using the specified merchant code.
 require_relative '../constants'
 require 'ultracart_api'
 
-coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY)
+coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 api_response = coupon_api.get_coupon_by_merchant_code('10OFF')
 
 puts api_response.inspect
@@ -669,7 +669,7 @@ def get_coupons_chunk(coupon_api, offset = 0, limit = 200)
 end
 
 begin
-  coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY)
+  coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
   coupons = []
 
   iteration = 1
@@ -843,7 +843,7 @@ def get_coupon_chunk(coupon_api, offset, limit)
   []
 end
 
-coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY)
+coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 coupons = []
 
 iteration = 1
@@ -976,7 +976,7 @@ require 'ultracart_api'
 require_relative '../constants'
 
 # Initialize the coupon API
-coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY)
+coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # Create a new coupon
 coupon = UltracartClient::Coupon.new
@@ -1105,7 +1105,7 @@ require_relative '../constants'
 # insertCoupon for a detailed example on creating a coupon.  It is not repeated here.
 
 # Initialize the coupon API
-coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY)
+coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 coupons_request = UltracartClient::CouponsRequest.new
 coupons = []
@@ -1171,7 +1171,7 @@ Searches for items to display within a coupon editor and assign to coupons
 
 ```ruby
 # This is an internal method used by our Coupon management screen.  It searches merchant items to display in
-# some of the coupon editor dropdowns.  See ItemApi.getItemsByQuery if you need to search items.  This method
+# some of the coupon editor dropdowns.  See ItemApi.get_items if you need to search items.  This method
 # is inflexible and geared toward our UI.
 ```
 
@@ -1237,7 +1237,7 @@ require_relative '../constants'
 # Success is 200 (There is no content.  Yes, this should return a 204, but it returns a 200 with no content)
 
 # Initialize the coupon API
-coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY)
+coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 auto_apply = UltracartClient::CouponAutoApplyConditions.new
 
@@ -1312,7 +1312,7 @@ require 'ultracart_api'
 require_relative '../constants'
 
 # Initialize the coupon API
-coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY)
+coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 coupon_oid = 123456789
 
 # coupons do not have expansions
@@ -1384,7 +1384,7 @@ require 'ultracart_api'
 require_relative '../constants'
 
 # Initialize the coupon API
-coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY)
+coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 coupon_oid = 123456789
 
 # coupons do not have expansions or placeholders
@@ -1466,7 +1466,7 @@ require_relative '../constants'
 # merchant can then upload those codes with this method.
 
 # Initialize the coupon API
-coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY)
+coupon_api = UltracartClient::CouponApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 coupon_oid = 12345678  # if you don't know your coupon_oid, use generateOneTimeCodesByMerchantCode.  same results
 
 codes_request = UltracartClient::UploadCouponCodesRequest.new

@@ -62,7 +62,7 @@ require 'ultracart_api'
 require_relative '../constants'
 
 # Initialize the customer API
-customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY)
+customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # Set the email of the customer
 email = "test@ultracart.com"
@@ -166,7 +166,7 @@ require 'ultracart_api'
 require_relative '../constants'
 
 # Initialize the customer API
-customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY)
+customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # Set the email of the customer
 email = "test@ultracart.com"
@@ -262,8 +262,92 @@ Adjusts the loyalty points for a customer by adding a record to the loyalty ledg
 
 ### Examples
 
+```ruby
+#!/usr/bin/env ruby
 
-(No example for this operation).
+require 'ultracart_api'
+require_relative '../constants'
+require_relative './customer_functions' # <-- see this file for details
+
+# adjust_loyalty_points adds a record to a customer's loyalty points ledger.
+#
+# Loyalty points are not a field you can edit on the customer object.  They are the running sum of a
+# ledger, so the loyalty properties on Customer are read only.  This method is how you change them.
+#
+# The ledger is append only.  Records are never updated or deleted.  To correct a mistake, post a
+# second adjustment with the opposite sign.  Both entries remain in the ledger as an audit trail.
+#
+# This method is for merchants running a POINTS loyalty program.  If you run a CASHBACK program,
+# call adjust_internal_certificate() instead.  Calling this method on a cashback account returns an error.
+#
+# Possible Errors:
+# Merchant has no loyalty program -> "This merchant is not setup for Loyalty so no adjustments can be made..."
+# Merchant runs cashback, not points -> "This merchant is running a cashback loyalty program, not a points program..."
+# Missing points -> "adjust_loyalty_points_request.loyalty_points is required and was missing"
+# Zero points -> "adjust_loyalty_points_request.loyalty_points may not be zero"
+#
+# This sample changes data: it creates a customer, writes three ledger records, then deletes the customer.
+
+begin
+  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
+
+  # create a customer
+  customer_oid = insert_sample_customer
+
+  # Credit points that are usable right away.
+  credit_request = UltracartClient::AdjustLoyaltyPointsRequest.new(
+    loyalty_points: 500,
+    description: 'Customer called to complain about a late shipment.',
+    vesting_days: 0, # 0 means immediately available.  nil means use the merchant default.
+    order_id: nil    # or supply an order id to tie the adjustment to a particular order.
+  )
+
+  api_response = customer_api.adjust_loyalty_points(customer_oid, credit_request)
+
+  puts "Adjustment: #{api_response.loyalty_points}"
+  puts "Current Points: #{api_response.current_points}"
+  puts "Pending Points: #{api_response.pending_points}"
+
+  # Credit points that have to vest before the customer can spend them.  Points carrying a vesting
+  # date count toward pending_points, not current_points, until that date passes.
+  vesting_request = UltracartClient::AdjustLoyaltyPointsRequest.new(
+    loyalty_points: 250,
+    description: 'Promotional bonus, vests in 30 days.',
+    vesting_days: 30
+  )
+
+  api_response = customer_api.adjust_loyalty_points(customer_oid, vesting_request)
+
+  puts "Adjustment: #{api_response.loyalty_points}"
+  puts "Current Points: #{api_response.current_points}"
+  puts "Pending Points: #{api_response.pending_points}" # <-- the 250 lands here, not in current
+
+  # Debit points by sending a negative number.  This does not delete the credits above.  It writes a
+  # third ledger record for -100.  Note the balance is allowed to go negative if you debit more than
+  # the customer has, so validate the amount yourself if that matters to you.
+  debit_request = UltracartClient::AdjustLoyaltyPointsRequest.new(
+    loyalty_points: -100,
+    description: 'Correcting a duplicate credit issued earlier.',
+    vesting_days: 0
+  )
+
+  api_response = customer_api.adjust_loyalty_points(customer_oid, debit_request)
+
+  puts "Adjustment: #{api_response.loyalty_points}"
+  puts "Current Points: #{api_response.current_points}"
+  puts "Pending Points: #{api_response.pending_points}"
+
+  p api_response
+
+  # clean up this sample.
+  delete_sample_customer(customer_oid)
+
+rescue UltracartClient::ApiError => e
+  puts 'An ApiError occurred.  Please review the following error:'
+  p e # <-- change_me: handle gracefully
+  exit 1
+end
+```
 
 
 #### Using the adjust_loyalty_points_with_http_info variant
@@ -408,13 +492,13 @@ require_relative '../item/item_functions'
 # These methods provide a standard CRUD interface.
 #
 # You'll need merchant_item_oids to insert wishlist items. If you don't know the oids,
-# call ItemApi.getItemByMerchantItemId() to retrieve the item, then get item.merchant_item_oid
+# call ItemApi.get_item_by_merchant_item_id() to retrieve the item, then get item.merchant_item_oid
 #
 # Note: Priority of wishlist item, 3 being low priority and 5 is high priority.
 
 begin
   # Initialize the customer API
-  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY)
+  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # Create a few items first
   first_item_oid = insert_sample_item_and_get_oid
@@ -548,7 +632,7 @@ begin
   customer_oid = insert_sample_customer(email)
 
   # Initialize the customer API
-  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY)
+  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # The _expand variable is set to return just the address fields.
   # See customer_functions.rb for a list of expansions, or consult the source: https://www.ultracart.com/api/
@@ -646,7 +730,7 @@ begin
   customer_oid = insert_sample_customer(email)
 
   # Initialize the customer API
-  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY)
+  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # The _expand variable is set to return just the address fields.
   # See customer_functions.rb for a list of expansions, or consult the source: https://www.ultracart.com/api/
@@ -832,8 +916,64 @@ Retrieve the loyalty points, ledger and redemptions for a customer.  This is a c
 
 ### Examples
 
+```ruby
+#!/usr/bin/env ruby
 
-(No example for this operation).
+require 'ultracart_api'
+require_relative '../constants'
+require_relative './customer_functions' # <-- see this file for details
+
+# get_customer_loyalty returns the loyalty information for a single customer, which includes:
+# current_points - vested points the customer can spend right now
+# pending_points - points that carry a vesting date still in the future
+# ledger_entries - the full points ledger, the append only history behind those two numbers
+# redemptions - rewards the customer has already redeemed
+# loyalty_tier_oid / loyalty_tier_name / loyalty_tier_expiration_dts - the customer's tier, if any
+# internal_gift_certificate - cashback balance, for merchants running a cashback program
+#
+# This is a convenience method.  It returns the same object you get by expanding 'loyalty' on the
+# customer, but without retrieving the entire customer record.  Use it to refresh loyalty numbers
+# after calling adjust_loyalty_points().
+#
+# The get_customer_loyalty call itself is read only, but to stay self-contained this sample creates a
+# customer, gives them points, reads the loyalty, then deletes the customer.
+
+begin
+  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
+
+  # create a customer
+  customer_oid = insert_sample_customer
+
+  # give them some points so the ledger below is not empty.
+  adjust_request = UltracartClient::AdjustLoyaltyPointsRequest.new(
+    loyalty_points: 750,
+    description: 'Welcome bonus',
+    vesting_days: 0
+  )
+  customer_api.adjust_loyalty_points(customer_oid, adjust_request)
+
+  api_response = customer_api.get_customer_loyalty(customer_oid)
+  loyalty = api_response.customer_loyalty
+
+  puts "Current Points: #{loyalty.current_points}"
+  puts "Pending Points: #{loyalty.pending_points}"
+
+  # The ledger is the source of truth.  current_points and pending_points are just sums of it.
+  (loyalty.ledger_entries || []).each do |entry|
+    puts "#{entry.ledger_dts} | #{entry.loyalty_points} points | #{entry.created_by} | #{entry.description}"
+  end
+
+  p loyalty # <-- There's a lot of information inside this object.
+
+  # clean up this sample.
+  delete_sample_customer(customer_oid)
+
+rescue UltracartClient::ApiError => e
+  puts 'An ApiError occurred.  Please review the following error:'
+  p e # <-- change_me: handle gracefully
+  exit 1
+end
+```
 
 
 #### Using the get_customer_loyalty_with_http_info variant
@@ -904,7 +1044,7 @@ require_relative './customer_functions'
 
 begin
   # Initialize the customer API
-  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY)
+  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # Create a customer
   customer_oid = insert_sample_customer
@@ -1013,13 +1153,13 @@ require_relative '../item/item_functions'
 # These methods provide a standard CRUD interface.
 #
 # You'll need merchant_item_oids to insert wishlist items. If you don't know the oids,
-# call ItemApi.getItemByMerchantItemId() to retrieve the item, then get item.merchant_item_oid
+# call ItemApi.get_item_by_merchant_item_id() to retrieve the item, then get item.merchant_item_oid
 #
 # Note: Priority of wishlist item, 3 being low priority and 5 is high priority.
 
 begin
   # Initialize the customer API
-  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY)
+  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # Create a few items first
   first_item_oid = insert_sample_item_and_get_oid
@@ -1154,13 +1294,13 @@ require_relative '../item/item_functions'
 # These methods provide a standard CRUD interface.
 #
 # You'll need merchant_item_oids to insert wishlist items. If you don't know the oids,
-# call ItemApi.getItemByMerchantItemId() to retrieve the item, then get item.merchant_item_oid
+# call ItemApi.get_item_by_merchant_item_id() to retrieve the item, then get item.merchant_item_oid
 #
 # Note: Priority of wishlist item, 3 being low priority and 5 is high priority.
 
 begin
   # Initialize the customer API
-  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY)
+  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # Create a few items first
   first_item_oid = insert_sample_item_and_get_oid
@@ -1353,7 +1493,7 @@ def get_customer_chunk(customer_api, offset, limit)
 end
 
 # Initialize the customer API
-customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY)
+customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # Prepare for pagination
 customers = []
@@ -1542,7 +1682,7 @@ def get_customer_chunk(customer_api, offset, limit)
 end
 
 # Initialize the customer API
-customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY)
+customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # Prepare for pagination
 customers = []
@@ -1703,7 +1843,7 @@ require_relative '../constants'
 =end
 
 # Initialize the customer API
-customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY)
+customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # Set email and password
 email = "test@ultracart.com"
@@ -1799,7 +1939,7 @@ require_relative 'customer_functions'
 
 begin
   # Initialize the customer API
-  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY)
+  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # Create a customer
   customer_oid = insert_sample_customer
@@ -1885,8 +2025,32 @@ Typeahead search of the merchant's QuickBooks Online customers by display name. 
 
 ### Examples
 
+```ruby
+require 'ultracart_api'
+require_relative '../constants'
 
-(No example for this operation).
+# getQuickBooksOnlineCustomers is a typeahead search of your QuickBooks Online customers by display name.
+# UltraCart uses it in the customer profile editor to link a customer profile 1:1 with a QuickBooks Online customer.
+#
+# q - text matched against the QuickBooks Online customer display name.  Optional.
+#
+# Returns up to 100 matches.  Each match has customer_id (the QuickBooks Online internal id), display_name and email.
+# If your account is not connected to QuickBooks Online, the list is empty.  That is a successful response, not an error.
+# This method is read only.
+
+customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
+
+api_response = customer_api.get_quick_books_online_customers({ q: 'smith' })
+qbo_customers = api_response.quickbooks_online_customers || []
+
+if qbo_customers.empty?
+  puts 'No QuickBooks Online customers matched.  Is QuickBooks Online connected to this account?'
+end
+
+qbo_customers.each do |qbo_customer|
+  puts "#{qbo_customer.customer_id}  #{qbo_customer.display_name}  #{qbo_customer.email}"
+end
+```
 
 
 #### Using the get_quick_books_online_customers_with_http_info variant
@@ -1943,9 +2107,9 @@ Insert a customer on the UltraCart account.
 
 require 'json'
 require 'ultracart_api'
+require_relative '../constants'
 
-simple_key = '109ee846ee69f50177018ab12f008a00748a25aa28dbdc0177018ab12f008a00'
-customer_api = UltracartClient::CustomerApi.new_using_api_key(simple_key, false, false)
+customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 
 customer = UltracartClient::Customer.new
@@ -2074,13 +2238,13 @@ require_relative '../item/item_functions'
 # These methods provide a standard CRUD interface.
 #
 # You'll need merchant_item_oids to insert wishlist items. If you don't know the oids,
-# call ItemApi.getItemByMerchantItemId() to retrieve the item, then get item.merchant_item_oid
+# call ItemApi.get_item_by_merchant_item_id() to retrieve the item, then get item.merchant_item_oid
 #
 # Note: Priority of wishlist item, 3 being low priority and 5 is high priority.
 
 begin
   # Initialize the customer API
-  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY)
+  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # Create a few items first
   first_item_oid = insert_sample_item_and_get_oid
@@ -2231,7 +2395,7 @@ begin
   )
 
   # Initialize the customer API
-  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY)
+  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # Merge customers
   customer_api.merge_customer(first_customer_oid, merge_request)
@@ -2357,8 +2521,48 @@ Retrieves customers from the account by matching the search value against most c
 
 ### Examples
 
+```ruby
+require 'ultracart_api'
+require_relative '../constants'
 
-(No example for this operation).
+# searchCustomers matches a single search value against most customer fields (email, name, company, phone, etc.).
+#
+# search_string     - the value to search for.  The server rejects the call with "search_string is required" if omitted.
+# signup_dts_start  - optional, only return customers that signed up on or after this date
+# signup_dts_end    - optional, only return customers that signed up on or before this date
+# _limit / _offset  - pagination.  _limit defaults to 100 and may not exceed 200.  _offset is zero based.
+# _since, _sort     - optional, see the UltraCart REST API documentation
+# _expand           - optional, object expansion such as "billing,shipping"
+#
+# Results come from a cache, so do not update a customer using these objects.  Re-query the customer with
+# getCustomer or getCustomerByEmail before making changes.
+#
+# For complex queries on specific fields, use getCustomersByQuery instead.
+# This method is read only.
+
+customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
+
+search_string = 'smith'
+limit = 50
+offset = 0
+more = true
+
+while more
+  api_response = customer_api.search_customers({
+                                                 search_string: search_string,
+                                                 _limit: limit,
+                                                 _offset: offset,
+                                                 _expand: 'billing'
+                                               })
+  (api_response.customers || []).each do |customer|
+    puts "#{customer.customer_profile_oid}  #{customer.email}"
+  end
+
+  result_set = api_response.metadata.result_set
+  more = result_set.more == true
+  offset = result_set.next_offset
+end
+```
 
 
 #### Using the search_customers_with_http_info variant
@@ -2427,7 +2631,7 @@ begin
   customer_oid = insert_sample_customer()
 
   # Initialize customer API
-  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY)
+  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # Just want address fields. See https://www.ultracart.com/api/#resource_customer.html for all expansion values
   opts = {
@@ -2566,8 +2770,50 @@ Clears global unsubscribe, spam complaint and/or bounce suppression for a custom
 
 ### Examples
 
+```ruby
+require 'ultracart_api'
+require_relative '../constants'
 
-(No example for this operation).
+# updateCustomerEmailSuppression clears email suppression for a customer so they can receive email again.
+# It is clear only.  It cannot set a suppression flag.
+#
+# customer_profile_oid - the customer to change.  Look it up with getCustomerByEmail or getCustomersByQuery.
+# suppression_changes  - a CustomerEmailSuppressionRequest:
+#     clear_global_unsubscribe - clear the global unsubscribe flag (no-op if already clear)
+#     clear_spam_complaint     - clear the spam complaint flag (no-op if already clear).  Requires a reason.
+#     clear_bounce             - clear bounce suppression for the address
+#     consent_source           - how the customer gave consent: phone, email, chat, in_person, written, other
+#     reason                   - justification, kept on the audit record.  Required when clearing a spam complaint.
+#
+# Caveats:
+#   This CHANGES DATA on the customer profile.  Only clear a suppression when the customer has asked you to.
+#   Clearing does not subscribe the customer to any list.  Their existing list memberships become deliverable again.
+#   If the flags were cleared but removing the suppression at the email service provider failed, the call still
+#   succeeds and returns a warning.  Check esp_suppression_removed and esp_warning.
+
+customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
+
+# Replace with a real customer_profile_oid.  Find one with getCustomerByEmail.
+customer_profile_oid = 123456789
+
+suppression_changes = UltracartClient::CustomerEmailSuppressionRequest.new(
+  clear_global_unsubscribe: true,
+  clear_spam_complaint: true,
+  clear_bounce: false,
+  consent_source: 'email',
+  reason: 'Customer emailed support and asked to receive our emails again.'
+)
+
+api_response = customer_api.update_customer_email_suppression(customer_profile_oid, suppression_changes)
+result = api_response.email_suppression
+
+puts "Email: #{result.email}"
+puts "Global unsubscribe cleared: #{result.global_unsubscribe_cleared}"
+puts "Spam complaint cleared: #{result.spam_complaint_cleared}"
+puts "Bounce cleared: #{result.bounce_cleared}"
+puts "ESP suppression removed: #{result.esp_suppression_removed}"
+puts "ESP warning: #{result.esp_warning}" unless result.esp_warning.nil?
+```
 
 
 #### Using the update_customer_email_suppression_with_http_info variant
@@ -2639,13 +2885,13 @@ require_relative '../item/item_functions'
 # These methods provide a standard CRUD interface.
 #
 # You'll need merchant_item_oids to insert wishlist items. If you don't know the oids,
-# call ItemApi.getItemByMerchantItemId() to retrieve the item, then get item.merchant_item_oid
+# call ItemApi.get_item_by_merchant_item_id() to retrieve the item, then get item.merchant_item_oid
 #
 # Note: Priority of wishlist item, 3 being low priority and 5 is high priority.
 
 begin
   # Initialize the customer API
-  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY)
+  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # Create a few items first
   first_item_oid = insert_sample_item_and_get_oid
@@ -2778,7 +3024,7 @@ require_relative '../constants'
 =end
 
 # Initialize the customer API
-customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY)
+customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # Set email and password
 email = "test@ultracart.com"

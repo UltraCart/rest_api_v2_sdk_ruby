@@ -43,7 +43,7 @@ Look up the city and state for the shipping zip code.  Useful for building an au
 require 'ultracart_api'
 require_relative '../constants'
 
-checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY)
+checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 cart_id = '123456789123456789123456789123456789'  # you should have the cart id from session or cookie
 cart = UltracartClient::Cart.new
@@ -117,7 +117,7 @@ require_relative '../constants'
 # will exclude the customer checkout from a vast and powerful suite of functionality provided free by UltraCart.
 # Still, some merchants need this functionality, so here it is.  If you're unsure, you don't need it.  Use handoff.
 
-checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY)
+checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 expansion = "customer_profile,items,billing,shipping,coupons,checkout,payment,summary,taxes"
 # Possible Expansion Variables: (see https://www.ultracart.com/api/#resource_checkout.html
@@ -217,7 +217,7 @@ Get a Affirm checkout object for the specified cart_id parameter.
 require 'ultracart_api'
 require_relative '../constants'
 
-checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY)
+checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 cart_id = '123456789123456789123456789123456789'  # this should be retrieved from a session or cookie
 api_response = checkout_api.get_affirm_checkout(cart_id)
 if !api_response.errors.nil? && api_response.errors.length > 0
@@ -287,7 +287,7 @@ Lookup the allowed countries for this merchant id
 require 'ultracart_api'
 require_relative '../constants'
 
-checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY)
+checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 api_response = checkout_api.get_allowed_countries
 allowed_countries = api_response.countries
@@ -522,7 +522,7 @@ Get a cart specified by the return code parameter.
 require 'ultracart_api'
 require_relative '../constants'
 
-checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY)
+checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 expansion = "items,billing,shipping,coupons,checkout,payment,summary,taxes"
 # Possible Expansion Variables: (see https://www.ultracart.com/api/#resource_checkout.html
@@ -607,7 +607,7 @@ Get a cart specified by the encrypted return token parameter.
 require 'ultracart_api'
 require_relative '../constants'
 
-checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY)
+checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 expansion = "items,billing,shipping,coupons,checkout,payment,summary,taxes"
 # Possible Expansion Variables: (see https://www.ultracart.com/api/#resource_checkout.html
@@ -689,7 +689,7 @@ Lookup a state/province list for a given country code
 require 'ultracart_api'
 require_relative '../constants'
 
-checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY)
+checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 country_code = 'US'
 
@@ -772,7 +772,7 @@ require_relative '../constants'
 # depending on the presence of an existing cart ID or not. For new carts, get_cart() is used. For existing
 # carts, get_cart_by_cart_id(cart_id) is used.
 
-checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY)
+checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 expansion = "items" # For this example, we're just getting a cart to insert some items into it.
 
@@ -798,7 +798,7 @@ handoff_request = UltracartClient::CheckoutHandoffRequest.new
 handoff_request.cart = cart
 handoff_request.operation = "view"
 handoff_request.error_return_url = "/some/page/on/this/ruby/server/that/can/handle/errors/if/ultracart/encounters/an/issue/with/this/cart.rb"
-handoff_request.error_parameter_name = "uc_error" # Name this whatever the script supplied in ->setErrorReturnUrl() will check for in the params.
+handoff_request.error_parameter_name = "uc_error" # Name this whatever the script supplied in error_return_url will check for in the params.
 handoff_request.secure_host_name = "mystorefront.com" # Set to desired storefront. Some merchants have multiple storefronts.
 
 api_response = checkout_api.handoff_cart(handoff_request, { '_expand' => expansion })
@@ -872,7 +872,7 @@ require_relative '../constants'
 # This example assumes you already have a shopping cart object created.
 # For new carts, get_cart() is used. For existing carts, get_cart_by_cart_id(cart_id) is used.
 
-checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY)
+checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # Note: customer_profile is a required expansion for login to work properly
 expansion = "customer_profile,items,billing,shipping,coupons,checkout,payment,summary,taxes"
@@ -963,7 +963,7 @@ require_relative '../constants'
 # See login sdk_sample for logging in help.
 # For new carts, get_cart() is used. For existing carts, get_cart_by_cart_id(cart_id) is used.
 
-checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY)
+checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # Note: customer_profile is a required expansion for login to work properly
 expansion = "customer_profile,items,billing,shipping,coupons,checkout,payment,summary,taxes"
@@ -1052,7 +1052,7 @@ require_relative '../constants'
 # Registers a user in your merchant system. This will create a customer profile.
 # For new carts, get_cart() is used. For existing carts, get_cart_by_cart_id(cart_id) is used.
 
-checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY)
+checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # Note: customer_profile is a required expansion for login to work properly
 expansion = "customer_profile,items,billing,shipping,coupons,checkout,payment,summary,taxes"
@@ -1139,7 +1139,7 @@ require_relative '../constants'
 # Reference Implementation: https://github.com/UltraCart/responsive_checkout
 # Records an affiliate click.
 
-checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY)
+checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 click_request = UltracartClient::RegisterAffiliateClickRequest.new
 click_request.ip_address = ENV['HTTP_X_FORWARDED_FOR'] || ENV['REMOTE_ADDR']
@@ -1213,7 +1213,7 @@ require_relative '../constants'
 # Retrieves items related to the items within the cart. Item relations are configured in the UltraCart backend.
 # See: https://ultracart.atlassian.net/wiki/spaces/ucdoc/pages/1377171/Related+Items
 
-checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY)
+checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 expansion = 'customer_profile,items,billing,shipping,coupons,checkout,payment,summary,taxes'
 
@@ -1303,7 +1303,7 @@ require_relative '../constants'
 # Item relations are configured in the UltraCart backend.
 # See: https://ultracart.atlassian.net/wiki/spaces/ucdoc/pages/1377171/Related+Items
 
-checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY)
+checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 expansion = 'customer_profile,items,billing,shipping,coupons,checkout,payment,summary,taxes'
 
@@ -1394,7 +1394,7 @@ require_relative '../constants'
 # This is a checkout API method. It creates a browser key for use in a client-side checkout.
 # This call must be made server-side with a Simple API Key or an OAuth access token.
 
-checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY)
+checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 key_request = UltracartClient::CheckoutSetupBrowserKeyRequest.new
 key_request.allowed_referrers = ["https://www.mywebsite.com"]
@@ -1460,7 +1460,7 @@ require_relative '../constants'
 
 # Reference Implementation: https://github.com/UltraCart/responsive_checkout
 
-checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY)
+checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 expansion = 'items' # For this example, we're just getting a cart to insert some items into it.
 
@@ -1560,7 +1560,7 @@ require_relative '../constants'
 
 # Reference Implementation: https://github.com/UltraCart/responsive_checkout
 
-checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY)
+checkout_api = UltracartClient::CheckoutApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 cart_id = '123456789123456789123456789123456789' # Usually this would be retrieved from a session variable or cookie.
 

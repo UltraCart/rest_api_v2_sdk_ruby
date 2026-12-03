@@ -326,8 +326,9 @@ Retrieves the Anrok tax provider.
 
 ### Examples
 
-
-(No example for this operation).
+```ruby
+# Internal API.  No samples are provided as merchants will never need this api method
+```
 
 
 #### Using the get_tax_provider_anrok_with_http_info variant
@@ -377,8 +378,9 @@ Attempts to connect to Anrok and returns back the response, including the produc
 
 ### Examples
 
-
-(No example for this operation).
+```ruby
+# Internal API.  No samples are provided as merchants will never need this api method
+```
 
 
 #### Using the get_tax_provider_anrok_test_with_http_info variant
@@ -1216,8 +1218,9 @@ Update the Anrok tax provider.
 
 ### Examples
 
-
-(No example for this operation).
+```ruby
+# Internal API.  No samples are provided as merchants will never need this api method
+```
 
 
 #### Using the update_tax_provider_anrok_with_http_info variant

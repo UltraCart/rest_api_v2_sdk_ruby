@@ -75,7 +75,7 @@ require_relative '../constants'
 # During refunding, PayPal was used by no longer configured -> "PayPal is no longer configured on your account to refund against."
 # Gateway does not support refunds -> [GatewayName] does not support refunds at this time.
 
-channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY)
+channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 channel_partner_order_id = 'BLAH-BLAH-123'
 begin
@@ -183,7 +183,7 @@ require_relative '../constants'
 # During refunding, PayPal was used by no longer configured -> "PayPal is no longer configured on your account to refund against."
 # Gateway does not support refunds -> [GatewayName] does not support refunds at this time.
 
-channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY)
+channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 ultracart_order_id = 'DEMO-12345678980'
 begin
@@ -259,14 +259,14 @@ require_relative '../constants'
 #
 # Possible Errors:
 # Attempting to interact with a channel partner other than the one tied to your API Key:
-#     "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
+#     "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 18413"
 # Supply a bad preference oid: "Invalid channel_partner_ship_to_preference_oid specified."
 
-channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY)
+channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # you will usually get this by calling get_channel_partner_ship_to_preferences()
 channel_partner_shipto_preference_oid = 67890
-channel_partner_oid = 12345
+channel_partner_oid = 18413
 
 channel_partner_api.delete_channel_partner_ship_to_preference(channel_partner_oid, channel_partner_shipto_preference_oid)
 ```
@@ -340,7 +340,7 @@ require_relative '../constants'
 # Order channel partner order id is a duplicate:  "order.channelPartnerOrderId [XYZ] already used."
 # Channel Partner is inactive: "partner is inactive."
 
-channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY)
+channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 order = UltracartClient::ChannelPartnerOrder.new
 order.channel_partner_order_id = "widget-1245-abc-1"
@@ -460,7 +460,7 @@ require_relative '../constants'
 # Order channel partner order id is a duplicate:  "order.channelPartnerOrderId [XYZ] already used."
 # Channel Partner is inactive: "partner is inactive."
 
-channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY)
+channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 order = UltracartClient::ChannelPartnerOrder.new
 order.channel_partner_order_id = "widget-1245-abc-1"
@@ -568,7 +568,7 @@ require_relative '../constants'
 # OrderApi.get_order() call, but allows for a restricted permission set.  The channel partner api assumes
 # a tie to a Channel Partner and only allows retrieval of orders created by that Channel Partner.
 
-channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY)
+channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # The expansion variable instructs UltraCart how much information to return.  The order object is large and
 # while it's easily manageable for a single order, when querying thousands of orders, is useful to reduce
@@ -666,7 +666,7 @@ require_relative '../constants'
 # but allows for a restricted permission set.  The channel partner api assumes a tie to a Channel Partner and
 # only allows retrieval of orders created by that Channel Partner.
 
-channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY)
+channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # The expansion variable instructs UltraCart how much information to return.  The order object is large and
 # while it's easily manageable for a single order, when querying thousands of orders, is useful to reduce
@@ -760,7 +760,7 @@ Retrieve reject and refund reason codes.
 require 'ultracart_api'
 require_relative '../constants'
 
-channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY)
+channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 api_response = channel_partner_api.get_channel_partner_reason_codes(18_413)
 
 if api_response.error
@@ -832,12 +832,12 @@ require_relative '../constants'
 #
 # Possible Errors:
 # Attempting to interact with a channel partner other than the one tied to your API Key:
-#    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
+#    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 18413"
 # Supplying a bad channel partner oid: "Invalid channel_partner_oid specified."
 # Supplying a bad channel partner shipto preference oid: "Invalid channel_partner_ship_to_preference_oid specified."
 
-channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY)
-channel_partner_oid = 12345
+channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
+channel_partner_oid = 18413
 channel_partner_shipto_preference_oid = 67890
 api_response = channel_partner_api.get_channel_partner_ship_to_preference(channel_partner_oid, channel_partner_shipto_preference_oid)
 
@@ -913,11 +913,11 @@ require_relative '../constants'
 #
 # Possible Errors:
 # Attempting to interact with a channel partner other than the one tied to your API Key:
-#    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
+#    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 18413"
 # Supplying a bad channel partner oid: "Invalid channel_partner_oid specified."
 
-channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY)
-channel_partner_oid = 12345
+channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
+channel_partner_oid = 18413
 api_response = channel_partner_api.get_channel_partner_ship_to_preferences(channel_partner_oid)
 
 if api_response.error
@@ -990,7 +990,7 @@ Retrieve the channel partners configured on the account.
 require 'ultracart_api'
 require_relative '../constants'
 
-channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY)
+channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 api_response = channel_partner_api.get_channel_partners
 
 if api_response.error
@@ -1065,7 +1065,7 @@ Insert order from a channel partner.
 require 'ultracart_api'
 require_relative '../constants'
 
-channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY)
+channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # NOTICE:
 # The real difficulty with using this API is the hosted fields requirement for credit card information.
@@ -1381,14 +1381,14 @@ Insert a ship to preference record for the channel partner.
 #
 # Possible Errors:
 # Attempting to interact with a channel partner other than the one tied to your API Key:
-#    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
+#    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 18413"
 # Supplying a bad channel partner oid: "Invalid channel_partner_oid specified."
 
 require 'ultracart_api'
 require_relative '../constants'
 
-channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY)
-channel_partner_oid = 12345
+channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
+channel_partner_oid = 18413
 
 preference = UltracartClient::ChannelPartnerShipToPreference.new
 preference.channel_partner_oid = channel_partner_oid
@@ -1471,12 +1471,12 @@ Perform a refund operation on a channel partner order and then update the order 
 #    B. Set the refunded tax (if any)
 #    C. Set the refunded shipping
 # NOTE: refund amounts are positive numbers. If any item total cost is $20.00, a full refunded amount would also be positive $20.00
-# See the ChannelPartnerApi.getChannelPartnerOrder() sample for details on that method.
+# See the ChannelPartnerApi.get_channel_partner_order() sample for details on that method.
 
 require 'ultracart_api'
 require_relative '../constants'
 
-channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY)
+channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 # for a comment on this expansion, see getChannelPartnerOrder sample.
 expansion = "item,summary,shipping"
 
@@ -1603,14 +1603,14 @@ Update a ship to preference record for the channel partner.
 #
 # Possible Errors:
 # Attempting to interact with a channel partner other than the one tied to your API Key:
-#    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
+#    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 18413"
 # Supplying a bad channel partner oid: "Invalid channel_partner_oid specified."
 
 require 'ultracart_api'
 require_relative '../constants'
 
-channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY)
-channel_partner_oid = 12345
+channel_partner_api = UltracartClient::ChannelPartnerApi.new_using_api_key(Constants::CHANNEL_PARTNER_API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
+channel_partner_oid = 18413
 channel_partner_ship_to_preference_oid = 67890
 
 api_response = channel_partner_api.get_channel_partner_ship_to_preference(channel_partner_oid, channel_partner_ship_to_preference_oid)

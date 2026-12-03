@@ -71,7 +71,7 @@ Adjusts an order total.  Adjusts individual items appropriately and considers ta
 require_relative '../constants'
 require 'ultracart_api'
 
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 order_id = 'DEMO-0009104390'
 desired_total = '21.99'
@@ -151,7 +151,7 @@ require_relative '../constants'
 # The optional _expand parameter controls how much of the updated order is returned.
 # Requires the order_write permission.
 
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 order_id = 'DEMO-0009104390'
 
@@ -234,8 +234,52 @@ Assigns an order to an affiliate.
 
 ### Examples
 
+```ruby
+#!/usr/bin/env ruby
 
-(No example for this operation).
+require 'ultracart_api'
+require_relative '../constants'
+
+# OrderApi.assign_to_affiliate() will assign an affiliate and (optionally) affiliate sub_id to an order.
+# You may do this manually in the backend here:
+# At https://secure.ultracart.com/merchant/orderprocessing/util/reviewOrdersLoad.do
+# click on a single order, then from the left menu, choose Tools -> Assign to Affiliate
+#
+# This will only work if you have affiliates turned on for your merchant account.  Affiliates are not
+# active by default because they require setup and configuration.
+#
+# This call changes the order.  The affiliate may be identified by affiliate_id (the affiliate oid)
+# or by affiliate_email.
+
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
+
+order_id = 'DEMO-0009105981'
+expand = 'affiliate'
+
+req = UltracartClient::OrderAssignToAffiliateRequest.new(
+  affiliate_id: 94822,
+  affiliate_sub_id: 'bobby'
+)
+
+begin
+  api_response = order_api.assign_to_affiliate(order_id, req, { _expand: expand })
+  p api_response
+
+  # Check for errors
+  if api_response.error
+    warn api_response.error.developer_message
+    warn api_response.error.user_message
+    puts 'Assignment could not be made. See error log.'
+    exit
+  end
+
+  # Check success
+  puts 'Order was assigned successfully.' if api_response.success
+rescue UltracartClient::ApiError => e
+  warn "API Exception: #{e.message}"
+  puts 'Order could not be assigned due to an API error.'
+end
+```
 
 
 #### Using the assign_to_affiliate_with_http_info variant
@@ -298,7 +342,7 @@ require_relative '../constants'
 # If the property is present, the refund is denied.  Being an order property allows for querying
 # upon it within BigQuery for audit purposes.
 #
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 order_id = 'DEMO-0009105222'
 order_api.block_refund_on_order(order_id, {block_reason: 'Chargeback'})
@@ -368,7 +412,7 @@ Cancel an order on the UltraCart account.  If the success flag is false, then co
 require_relative '../constants'
 require 'ultracart_api'
 
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 order_id = 'DEMO-0009104390'
 api_response = order_api.cancel_order(order_id)
@@ -465,7 +509,7 @@ require_relative '../constants'
 #
 # Requires SDK 4.1.260 or later.
 
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 order_id = 'DEMO-0009104436'
 
@@ -547,7 +591,7 @@ Delete an order on the UltraCart account.
 require_relative '../constants'
 require 'ultracart_api'
 
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 order_id = 'DEMO-0008104390'
 order_api.delete_order(order_id)
@@ -619,7 +663,7 @@ Perform a duplicate of the specified order_id and return a new order located in 
 require_relative '../constants'
 require 'ultracart_api'
 
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # Step 1. Duplicate the order
 expansion = '_expand=items'   # for this example, we're going to change the items after we duplicate the order, so
@@ -734,7 +778,7 @@ Format the order for display at text or html
 require_relative '../constants'
 require 'ultracart_api'
 
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # Configure format options
 format_options = UltracartClient::OrderFormat.new
@@ -829,7 +873,7 @@ require_relative '../constants'
 require 'base64'
 require 'ultracart_api'
 
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 order_id = 'DEMO-0009104976'
 api_response = order_api.generate_invoice(order_id)
@@ -904,8 +948,8 @@ require_relative '../constants'
 # customer orders without allowing someone to easily cycle through orders.  By requiring order tokens, you
 # control which orders are viewable with a public hyperlink.
 #
-# This method works in tandem with OrderApi.getOrderByToken()
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+# This method works in tandem with OrderApi.get_order_by_token()
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 order_id = 'DEMO-0009104436'
 order_token_response = order_api.generate_order_token(order_id)
@@ -1074,8 +1118,39 @@ For the calling merchant's Accounts Receivable orders, returns a value -> docume
 
 ### Examples
 
+```ruby
+require_relative '../constants'
+require 'ultracart_api'
 
-(No example for this operation).
+# get_accounts_receivable_detail_value_histogram looks at the merchant's orders in the Accounts Receivable stage
+# and counts how many times each value of one payment transaction detail appears.  For example, the detail
+# "ucTransactionType" might produce {"Sale": 12, "Auth": 3}.
+#
+# This is primarily an internal API call.  It drives the autocomplete on the detail value input of the
+# Accounts Receivable filter screen.  It is doubtful you would ever need to use it.
+#
+# Parameters:
+#   detail   (required) the name of a payment transaction detail, as found in order.payment.transactions[].details[].name
+#   gateway  (optional) limit the histogram to transactions on this gateway.  Valid gateway and detail names are
+#            returned by get_accounts_receivable_gateway_detail_names.
+#
+# Caveats:
+#   - Read only.  Requires the order_read scope.
+#   - The SDK does not define a response model for this call, so the method returns nil.  A successful call
+#     (no ApiError) is all the SDK reports back.
+
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
+
+detail = 'ucTransactionType'
+
+# To limit the histogram to one gateway, pass { gateway: '<gateway name>' } as the second argument.
+begin
+  order_api.get_accounts_receivable_detail_value_histogram(detail)
+  puts "Histogram for transaction detail '#{detail}' retrieved successfully."
+rescue UltracartClient::ApiError => e
+  puts "API Error: #{e.message}"
+end
+```
 
 
 #### Using the get_accounts_receivable_detail_value_histogram_with_http_info variant
@@ -1128,8 +1203,32 @@ For the calling merchant's Accounts Receivable orders, returns the distinct paym
 
 ### Examples
 
+```ruby
+require_relative '../constants'
+require 'ultracart_api'
 
-(No example for this operation).
+# get_accounts_receivable_gateway_detail_names looks at the merchant's orders in the Accounts Receivable stage
+# and returns each payment gateway name found on their transactions, paired with the transaction detail names
+# seen on that gateway.
+#
+# This is primarily an internal API call.  It drives the cascading gateway / detail name pickers on the
+# Accounts Receivable filter screen.  The names it returns are the valid inputs for
+# get_accounts_receivable_detail_value_histogram.  It is doubtful you would ever need to use it.
+#
+# Caveats:
+#   - Read only.  No parameters.  Requires the order_read scope.
+#   - The SDK does not define a response model for this call, so the method returns nil.  A successful call
+#     (no ApiError) is all the SDK reports back.
+
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
+
+begin
+  order_api.get_accounts_receivable_gateway_detail_names
+  puts 'Accounts receivable gateway / detail names retrieved successfully.'
+rescue UltracartClient::ApiError => e
+  puts "API Error: #{e.message}"
+end
+```
 
 
 #### Using the get_accounts_receivable_gateway_detail_names_with_http_info variant
@@ -1292,8 +1391,8 @@ Retrieves a single order using the specified order id.
 require 'ultracart_api'
 require_relative '../constants'
 
-# OrderApi.getOrder() retrieves a single order for a given order_id.
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+# OrderApi.get_order() retrieves a single order for a given order_id.
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # The expansion variable instructs UltraCart how much information to return.  The order object is large and
 # while it's easily manageable for a single order, when querying thousands of orders, is useful to reduce
@@ -1392,7 +1491,7 @@ Retrieves a single order using the specified order token.
 require 'ultracart_api'
 require_relative '../constants'
 
-# OrderApi.getOrderByToken() was created for use within a custom thank-you page.  The built-in StoreFront
+# OrderApi.get_order_by_token() was created for use within a custom thank-you page.  The built-in StoreFront
 # thank you page displays the customer receipt and allows for unlimited customization.  However, many
 # merchants wish to process the receipt page on their own servers to do custom processing.
 #
@@ -1401,7 +1500,7 @@ require_relative '../constants'
 # When setting up a custom thank-you url in the StoreFronts, you will provide a query parameter that will hold
 # this order token.  You many extract that from the $_GET object, then turn around and call getOrderByToken
 # to get the order object.
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # The expansion variable instructs UltraCart how much information to return.  The order object is large and
 # while it's easily manageable for a single order, when querying thousands of orders, is useful to reduce
@@ -1517,7 +1616,7 @@ require_relative '../constants'
 #
 # Possible Errors:
 # order_id does not start with the merchant id -> "Path parameter 'order_id' does not start with the merchant id.  Check your parameter value and call log."
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 order_id = 'DEMO-0009104976'
 
@@ -1599,7 +1698,7 @@ require_relative '../constants'
 #
 # Possible Errors:
 # Order.channelPartnerOid is null -> "Order is not associated with an EDI channel partner."
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 order_id = 'DEMO-0009104976'
 
@@ -1682,7 +1781,7 @@ require_relative '../constants'
 #
 # Possible Errors:
 # order_id does not start with the merchant id -> "Path parameter 'order_id' does not start with the merchant id.  Check your parameter value and call log."
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 order_id = 'DEMO-0009104976'
 
@@ -1781,7 +1880,7 @@ require_relative '../constants'
 #
 # Possible Errors:
 # order_id does not start with the merchant id -> "Path parameter 'order_id' does not start with the merchant id.  Check your parameter value and call log."
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 order_id = 'DEMO-0009104976'
 
@@ -1857,8 +1956,51 @@ Creates a new cart using cloned information from the order, but with a specific 
 
 ### Examples
 
+```ruby
+require_relative '../constants'
+require 'ultracart_api'
 
-(No example for this operation).
+# get_order_upsell_cart creates a new shopping cart using cloned information from an existing order, but with
+# the items and coupons you specify.  Use it to build a post-purchase upsell offer for a customer.
+#
+# Parameters:
+#   order_id             (required) the order to clone the cart information from
+#   upsell_cart_request  (required) the cart contents:
+#       items          the items (item_id and quantity) to put in the new cart
+#       coupon_codes   coupons to apply to the new cart
+#       checkout_url   (optional) a checkout URL to return the customer to
+#   _expand              (optional) the expansion to apply to the returned object.  See https://www.ultracart.com/api/
+#
+# Caveats:
+#   - Despite the "get" in the name, this is a PUT that creates a new cart every time it is called.
+#   - Requires the order_read scope.
+
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
+
+order_id = 'DEMO-0009106442'
+
+cart_item = UltracartClient::CartItem.new
+cart_item.item_id = 'SHIRT'
+cart_item.quantity = 1
+
+upsell_cart_request = UltracartClient::OrderUpsellCartRequest.new
+upsell_cart_request.items = [cart_item]
+upsell_cart_request.coupon_codes = ['10POFF']
+
+begin
+  api_response = order_api.get_order_upsell_cart(order_id, upsell_cart_request)
+
+  if api_response.error
+    puts "Developer Message: #{api_response.error.developer_message}"
+    puts "User Message: #{api_response.error.user_message}"
+    exit
+  end
+
+  puts api_response.to_hash.inspect
+rescue UltracartClient::ApiError => e
+  puts "API Error: #{e.message}"
+end
+```
 
 
 #### Using the get_order_upsell_cart_with_http_info variant
@@ -1994,7 +2136,7 @@ limit = 200
 more_records_to_fetch = true
 
 # Retrieve orders in chunks
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 while more_records_to_fetch
   puts "executing iteration #{iteration}"
@@ -2114,7 +2256,7 @@ require_relative '../constants'
 # taxes
 
 # Initialize API
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # Define expansion
 expansion = "item,summary,billing,shipping,shipping.tracking_number_details"
@@ -2318,7 +2460,7 @@ def get_order_chunk(order_api, offset, limit)
 end
 
 # Initialize API
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # Initialize variables for order retrieval
 orders = []
@@ -2407,7 +2549,7 @@ require_relative '../constants'
 # This lookup is backed by a search index, so an RMA that was just assigned may take a short time to appear.
 # Requires the order_read permission.
 
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 rma = 'RMA-12345'
 
@@ -2498,7 +2640,7 @@ require_relative '../constants'
 # or any rebill order of the auto order may be used.
 # Requires the order_write permission, because the url carries a customer access token.
 
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 order_id = 'DEMO-0009104390'
 
@@ -2570,8 +2712,52 @@ This method adds items to an order in the hold stage and releases it
 
 ### Examples
 
+```ruby
+require_relative '../constants'
+require 'ultracart_api'
 
-(No example for this operation).
+# held_order_add_items_and_release adds items to an order that is in the Hold stage and then releases the order
+# from Hold so it continues on (normally to the Shipping Department).
+#
+# Parameters:
+#   order_id                       (required) an order currently in the Hold stage
+#   add_items_and_release_request  (required) items to add.  Each needs at least merchant_item_id and quantity.
+#   _expand                        (optional) the expansion to apply to the returned order.  See https://www.ultracart.com/api/
+#
+# Caveats:
+#   - This changes the order.  The added items are FREE items, because payment has already been taken.
+#   - The order must be in the Hold stage.  Once released it is no longer held, so this only works once per order.
+#   - Requires the order_write scope.
+
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
+
+order_id = 'DEMO-0009105942' # an order in the Hold stage
+
+item = UltracartClient::OrderItem.new
+item.merchant_item_id = 'PDF'
+item.quantity = 1
+
+add_items_and_release_request = UltracartClient::OrderAddItemsAndReleaseRequest.new
+add_items_and_release_request.items = [item]
+
+begin
+  api_response = order_api.held_order_add_items_and_release(order_id, add_items_and_release_request, { _expand: 'item' })
+
+  if api_response.error
+    puts "Developer Message: #{api_response.error.developer_message}"
+    puts "User Message: #{api_response.error.user_message}"
+    exit
+  end
+
+  order = api_response.order
+  puts "#{order.order_id} is now in stage: #{order.current_stage}"
+  order.items.each do |order_item|
+    puts "  #{order_item.item_index}: #{order_item.merchant_item_id} x #{order_item.quantity}"
+  end
+rescue UltracartClient::ApiError => e
+  puts "API Error: #{e.message}"
+end
+```
 
 
 #### Using the held_order_add_items_and_release_with_http_info variant
@@ -2625,8 +2811,40 @@ This method releases an order from the hold stage
 
 ### Examples
 
+```ruby
+require_relative '../constants'
+require 'ultracart_api'
 
-(No example for this operation).
+# held_order_release releases an order from the Hold stage so it continues on (normally to the Shipping Department).
+# To add free items to the order at the same time, see held_order_add_items_and_release.rb.
+#
+# Parameters:
+#   order_id  (required) an order currently in the Hold stage
+#   _expand   (optional) the expansion to apply to the returned order.  See https://www.ultracart.com/api/
+#
+# Caveats:
+#   - This changes the order stage.  Once released the order is no longer held, so this only works once per order.
+#   - Requires the order_write scope.
+
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
+
+order_id = 'DEMO-0009105942' # an order in the Hold stage
+
+begin
+  api_response = order_api.held_order_release(order_id, { _expand: 'summary' })
+
+  if api_response.error
+    puts "Developer Message: #{api_response.error.developer_message}"
+    puts "User Message: #{api_response.error.user_message}"
+    exit
+  end
+
+  order = api_response.order
+  puts "#{order.order_id} is now in stage: #{order.current_stage}"
+rescue UltracartClient::ApiError => e
+  puts "API Error: #{e.message}"
+end
+```
 
 
 #### Using the held_order_release_with_http_info variant
@@ -2991,7 +3209,7 @@ require_relative '../constants'
 # Finally, the response also contains any refund or return reasons configured on the account in the event
 # that this merchant account is configured to require a reason for a return or refund.
 
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 order_id = 'DEMO-0009104976'
 api_response = order_api.is_refundable_order(order_id)
@@ -3067,7 +3285,7 @@ require_relative '../item_functions'
 # As a reminder, if you wish to create a new order from scratch, use the CheckoutApi or ChannelPartnerApi.
 # The OrderApi is for managing existing orders.
 
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 expansion = "items"   # for this example, we're going to change the items after we duplicate the order, so
 # the only expansion properties we need are the items.
@@ -3187,7 +3405,7 @@ require_relative '../constants'
 #
 # This example will perform a full refund.
 
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # for the refund, I only need the items expanded to adjust their quantities.
 # See: https://www.ultracart.com/api/  for a list of all expansions.
@@ -3282,8 +3500,54 @@ Replaces a single order item id with another merchant_item_id, leaving all other
 
 ### Examples
 
+```ruby
+require_relative '../constants'
+require 'ultracart_api'
 
-(No example for this operation).
+# replace_order_item_merchant_item_id swaps the item id on one order item for another merchant_item_id, leaving
+# every other attribute and property of that item unchanged.
+# It is a custom method created for a merchant who needed to correct item ids after shipping errors.
+# It is doubtful you will ever need this method.
+#
+# Parameters:
+#   order_id                       (required) the order to change
+#   replace_order_item_id_request  (required):
+#       order_id                       the same order id
+#       item_index                     which order item to change.  Must match order.items[].item_index
+#       merchant_item_id               the item id currently on that order item
+#       replacement_merchant_item_id   the item id to put in its place
+#   _expand                        (optional) the expansion to apply to the returned order.  See https://www.ultracart.com/api/
+#
+# Caveats:
+#   - This changes the order.
+#   - Requires the order_write scope.
+
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
+
+order_id = 'DEMO-0009106442'
+
+replace_request = UltracartClient::ReplaceOrderItemIdRequest.new
+replace_request.order_id = order_id
+replace_request.item_index = 1
+replace_request.merchant_item_id = 'BONE'
+replace_request.replacement_merchant_item_id = 'SHIRT'
+
+begin
+  api_response = order_api.replace_order_item_merchant_item_id(order_id, replace_request, { _expand: 'item' })
+
+  if api_response.error
+    puts "Developer Message: #{api_response.error.developer_message}"
+    puts "User Message: #{api_response.error.user_message}"
+    exit
+  end
+
+  api_response.order.items.each do |item|
+    puts "#{item.item_index}: #{item.merchant_item_id}"
+  end
+rescue UltracartClient::ApiError => e
+  puts "API Error: #{e.message}"
+end
+```
 
 
 #### Using the replace_order_item_merchant_item_id_with_http_info variant
@@ -3348,7 +3612,7 @@ require_relative '../constants'
 # You MUST supply the items you desire in the replacement order. This is done with the OrderReplacement.items field.
 # All options are displayed below including whether to charge the customer for this replacement order or not.
 
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # Step 1. Replace the order
 order_id_to_replace = 'DEMO-0009104436'
@@ -3442,7 +3706,7 @@ require_relative '../constants'
 
 # OrderApi.resend_receipt() will resend (email) a receipt to a customer.
 
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 order_id = 'DEMO-0009104436'
 
@@ -3518,7 +3782,7 @@ require_relative '../constants'
 
 # OrderApi.resend_shipment_confirmation() will resend (email) a shipment confirmation to a customer.
 
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 order_id = 'DEMO-0009104436'
 
@@ -3607,7 +3871,7 @@ require_relative '../constants'
 #
 # Requires SDK 4.1.260 or later.
 
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 order_id = 'DEMO-0009104436'
 
@@ -3686,7 +3950,7 @@ require_relative '../constants'
 # If the property is present, the refund is denied.  Being an order property allows for querying
 # upon it within BigQuery for audit purposes.#
 #
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 order_id = 'DEMO-0009105222'
 order_api.unblock_refund_on_order(order_id)
@@ -3803,7 +4067,7 @@ Update a new order on the UltraCart account.  This is probably NOT the method yo
 require 'ultracart_api'
 require_relative '../constants'
 
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 expansion = "checkout" # see the get_order sample for expansion discussion
 
@@ -3912,7 +4176,7 @@ require_relative '../constants'
 # "Shipping Validate City State Zip"
 # "Special Instructions Length"
 
-order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY)
+order_api = UltracartClient::OrderApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 expansion = "checkout" # see the get_order sample for expansion discussion
 

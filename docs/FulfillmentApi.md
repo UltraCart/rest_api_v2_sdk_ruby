@@ -57,7 +57,7 @@ require_relative '../constants'
 =end
 
 distribution_center_code = 'RAMI'
-fulfillment_api = UltracartClient::FulfillmentApi.new_using_api_key(Constants::API_KEY)
+fulfillment_api = UltracartClient::FulfillmentApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 orders_ids = ['DEMO-12345', 'DEMO-12346', 'DEMO-12347', 'DEMO-12348', 'DEMO-12349']
 
@@ -144,7 +144,7 @@ require 'base64'
 
 =end
 
-fulfillment_api = UltracartClient::FulfillmentApi.new_using_api_key(Constants::API_KEY)
+fulfillment_api = UltracartClient::FulfillmentApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 distribution_center_code = 'RAMI'
 orders_id = 'DEMO-12345'
@@ -219,7 +219,7 @@ Retrieves up to 100 orders that are queued up in this distribution center.  You 
 require_relative '../constants'
 require 'ultracart_api'
 
-fulfillment_api = UltracartClient::FulfillmentApi.new_using_api_key(Constants::API_KEY)
+fulfillment_api = UltracartClient::FulfillmentApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # getDistributionCenterOrders accepts a distribution center code and returns back up to 100 orders that need shipping.
 # There is NO pagination with this method call.  Once you receive the orders, you should insert them into your
@@ -318,7 +318,7 @@ Retrieves the distribution centers that this user has access to.
 require_relative '../constants'
 require 'ultracart_api'
 
-fulfillment_api = UltracartClient::FulfillmentApi.new_using_api_key(Constants::API_KEY)
+fulfillment_api = UltracartClient::FulfillmentApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # This method returns back a list of all distribution centers configured for a merchant.
 #
@@ -393,7 +393,7 @@ Store the tracking information and mark the order shipped for this distribution 
 require_relative '../constants'
 require 'ultracart_api'
 
-fulfillment_api = UltracartClient::FulfillmentApi.new_using_api_key(Constants::API_KEY)
+fulfillment_api = UltracartClient::FulfillmentApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # shipOrders informs UltraCart that you (the fulfillment center) have shipped an order and allows you to provide
 # UltraCart with tracking information.
@@ -489,7 +489,7 @@ Update the inventory for items associated with this distribution center
 require_relative '../constants'
 require 'ultracart_api'
 
-fulfillment_api = UltracartClient::FulfillmentApi.new_using_api_key(Constants::API_KEY)
+fulfillment_api = UltracartClient::FulfillmentApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # updateInventory is a simple means of updating UltraCart inventory for one or more items (500 max per call)
 # You will need the distribution center (DC) code.  UltraCart allows for multiple DC and the code is a

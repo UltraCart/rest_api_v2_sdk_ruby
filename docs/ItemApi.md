@@ -46,8 +46,32 @@ Removes every gated access code currently configured for the item.
 
 ### Examples
 
+```ruby
+# Delete every gated access code configured for an item.
+#
+# This call changes data and cannot be undone: all of the item's codes are removed at once.
+# If you only want to remove some codes, use delete_gated_code() or replace_gated_codes() instead.
+#
+# merchant_item_oid is UltraCart's internal identifier for the item.  If you only know your item id,
+# call ItemApi.get_item_by_merchant_item_id() and read item.merchant_item_oid from the result.
 
-(No example for this operation).
+require_relative '../constants'
+require 'ultracart_api'
+
+begin
+  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
+
+  merchant_item_oid = 794919 # Baseball1 on the DEMO account
+
+  api_response = item_api.delete_all_gated_codes(merchant_item_oid)
+  p api_response
+
+rescue UltracartClient::ApiError => e
+  puts 'An ApiError occurred. Please review the following error:'
+  p e
+  exit(1)
+end
+```
 
 
 #### Using the delete_all_gated_codes_with_http_info variant
@@ -164,8 +188,35 @@ Delete a specific gated access code by its OID.
 
 ### Examples
 
+```ruby
+# Delete a single gated access code from an item by its oid.
+#
+# This call changes data: the code is removed and customers can no longer use it at checkout.
+#
+# merchant_item_oid is UltraCart's internal identifier for the item.  If you only know your item id,
+# call ItemApi.get_item_by_merchant_item_id() and read item.merchant_item_oid from the result.
+#
+# merchant_item_gated_code_oid identifies the code.  Call ItemApi.get_gated_codes() to list the codes
+# for an item and read merchant_item_gated_code_oid from the one you want to remove.
 
-(No example for this operation).
+require_relative '../constants'
+require 'ultracart_api'
+
+begin
+  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
+
+  merchant_item_oid = 794919 # Baseball1 on the DEMO account
+  merchant_item_gated_code_oid = 6 # from get_gated_codes()
+
+  api_response = item_api.delete_gated_code(merchant_item_oid, merchant_item_gated_code_oid)
+  p api_response
+
+rescue UltracartClient::ApiError => e
+  puts 'An ApiError occurred. Please review the following error:'
+  p e
+  exit(1)
+end
+```
 
 
 #### Using the delete_gated_code_with_http_info variant
@@ -298,7 +349,7 @@ require_relative '../constants'
 #
 # Success returns back a status code of 204 (No Content)
 
-item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
+item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 merchant_item_oid = 123456
 review_oid = 987654
 item_api.delete_review(review_oid, merchant_item_oid)
@@ -355,8 +406,45 @@ Returns randomly generated codes using a profanity-safe charset (vowel-free, 0/1
 
 ### Examples
 
+```ruby
+# Generate a batch of random gated access codes for an item.
+#
+# A gated item can only be purchased by a customer who enters a valid access code at checkout.
+# The codes use a profanity-safe character set (no vowels, no 0 or 1).
+#
+# IMPORTANT: the generated codes are NOT saved.  To commit them, pass them to replace_gated_codes()
+# (PUT, replaces the full list) or insert_gated_code() (POST, one code at a time).
+#
+# ItemGenerateGatedCodesRequest fields:
+#   count                     number of codes to generate (1-1000)
+#   length                    length of each code (8-32)
+#   additional_existing_codes optional list of codes to also dedupe against (for example, an unsaved draft)
+#
+# merchant_item_oid is UltraCart's internal identifier for the item.  If you only know your item id,
+# call ItemApi.get_item_by_merchant_item_id() and read item.merchant_item_oid from the result.
 
-(No example for this operation).
+require_relative '../constants'
+require 'ultracart_api'
+
+begin
+  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
+
+  merchant_item_oid = 794919 # Baseball1 on the DEMO account
+
+  generate_request = UltracartClient::ItemGenerateGatedCodesRequest.new(count: 10, length: 12)
+
+  api_response = item_api.generate_gated_codes(merchant_item_oid, generate_request)
+
+  api_response.gated_codes.each do |gated_code|
+    puts gated_code.code
+  end
+
+rescue UltracartClient::ApiError => e
+  puts 'An ApiError occurred. Please review the following error:'
+  p e
+  exit(1)
+end
+```
 
 
 #### Using the generate_gated_codes_with_http_info variant
@@ -420,7 +508,7 @@ begin
   # See: https://ultracart.atlassian.net/wiki/spaces/ucdoc/pages/1376485/Digital+Items
 
   digital_item_oid = insert_sample_digital_item # create an item so I can get an item
-  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
+  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   opts = { '_expand' => nil }
   api_response = item_api.get_digital_item(digital_item_oid, opts)
@@ -503,7 +591,7 @@ begin
   digital_item_oid = insert_sample_digital_item
 
   # Initialize the item API
-  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
+  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # Prepare API call parameters
   opts = {
@@ -606,7 +694,7 @@ begin
   digital_item_oid = insert_sample_digital_item(external_id)
 
   # Initialize the item API
-  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
+  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # Retrieve digital items by external ID
   api_response = item_api.get_digital_items_by_external_id(external_id)
@@ -676,8 +764,38 @@ Retrieve all unredeemed gated access codes configured for an item.
 
 ### Examples
 
+```ruby
+# Retrieve all unredeemed gated access codes configured for an item.
+#
+# A gated item can only be purchased by a customer who enters a valid access code at checkout.
+# This call is read-only.
+#
+# merchant_item_oid is UltraCart's internal identifier for the item.  If you only know your item id,
+# call ItemApi.get_item_by_merchant_item_id() and read item.merchant_item_oid from the result.
+#
+# Each ItemGatedCode contains: code, created_dts, merchant_item_gated_code_oid, merchant_item_oid
 
-(No example for this operation).
+require_relative '../constants'
+require 'ultracart_api'
+
+begin
+  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
+
+  merchant_item_oid = 794919 # Baseball1 on the DEMO account
+
+  api_response = item_api.get_gated_codes(merchant_item_oid)
+  gated_codes = api_response.gated_codes
+
+  gated_codes.each do |gated_code|
+    p gated_code
+  end
+
+rescue UltracartClient::ApiError => e
+  puts 'An ApiError occurred. Please review the following error:'
+  p e
+  exit(1)
+end
+```
 
 
 #### Using the get_gated_codes_with_http_info variant
@@ -738,7 +856,7 @@ require_relative '../constants'
 
 begin
   # Initialize the item API
-  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
+  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # Retrieve inventory snapshot
   api_response = item_api.get_inventory_snapshot
@@ -820,8 +938,8 @@ begin
   item_id = insert_sample_item
 
   # Initialize APIs
-  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
-  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY)
+  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
+  customer_api = UltracartClient::CustomerApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # Retrieve item by merchant item ID (base object only)
   base_response = item_api.get_item_by_merchant_item_id(item_id, opts = { '_expand' => nil, '_placeholders' => false })
@@ -938,7 +1056,7 @@ begin
   item_id = insert_sample_item
 
   # Initialize item API
-  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
+  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # The real devil in the getItem calls is the expansion, making sure you return everything you need without
   # returning everything since these objects are extremely large.
@@ -1132,7 +1250,7 @@ end
 
 begin
   # Initialize item API
-  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
+  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # Pagination variables
   items = []
@@ -1229,7 +1347,7 @@ require_relative '../constants'
 
 begin
   # Initialize the item API using the API key from constants
-  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
+  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # Define expand options in the opts hash
   opts = {
@@ -1316,7 +1434,7 @@ ItemApi.get_reviews() to get all reviews where you can then grab the oid from an
 =end
 
 # Initialize the item API
-item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
+item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # Set merchant item and review OIDs
 merchant_item_oid = 123456
@@ -1405,7 +1523,7 @@ ItemApi.get_item_by_merchant_item_id() to retrieve the item, and then its oid it
 =end
 
 # Initialize the item API
-item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
+item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
 # Set merchant item OID
 merchant_item_oid = 123456
@@ -1505,7 +1623,7 @@ begin
   digital_item_oid = insert_sample_digital_item
 
   # Initialize the item API
-  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
+  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # Prepare options for API call
   opts = {
@@ -1655,8 +1773,37 @@ Insert a single gated access code; the server assigns the OID and created_dts.
 
 ### Examples
 
+```ruby
+# Add a single gated access code to an item.
+#
+# A gated item can only be purchased by a customer who enters a valid access code at checkout.
+# The server assigns merchant_item_gated_code_oid and created_dts, so only the code itself is needed.
+# This call changes data: the new code is saved on the item immediately.
+#
+# merchant_item_oid is UltraCart's internal identifier for the item.  If you only know your item id,
+# call ItemApi.get_item_by_merchant_item_id() and read item.merchant_item_oid from the result.
+#
+# Need random codes?  See generate_gated_codes.rb.
 
-(No example for this operation).
+require_relative '../constants'
+require 'ultracart_api'
+
+begin
+  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
+
+  merchant_item_oid = 794919 # Baseball1 on the DEMO account
+
+  gated_code = UltracartClient::ItemGatedCode.new(code: 'SAMPLECODE123')
+
+  api_response = item_api.insert_gated_code(merchant_item_oid, gated_code)
+  p api_response.gated_code
+
+rescue UltracartClient::ApiError => e
+  puts 'An ApiError occurred. Please review the following error:'
+  p e
+  exit(1)
+end
+```
 
 
 #### Using the insert_gated_code_with_http_info variant
@@ -1792,7 +1939,7 @@ begin
   item_id = insert_sample_item()
 
   # Initialize the Item API
-  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
+  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # Expand string is 'reviews' because we'll need to update the sample item's review template below.
   # List of expansions for item object: https://www.ultracart.com/api/#resource_item.html
@@ -1926,13 +2073,13 @@ require_relative '../constants'
     Item Meta Keywords = "storefrontSEOKeywords"
 
     The merchant_item_oid is a unique identifier used by UltraCart.  If you do not know your item's oid, call
-    ItemApi.getItemByMerchantItemId() to retrieve the item, and then it's oid $item->getMerchantItemOid()
+    ItemApi.get_item_by_merchant_item_id() to retrieve the item, and then it's oid item.merchant_item_oid
 
     Success will return back a status code of 204 (No Content)
 =end
 
 # Initialize the Item API
-item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
+item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 merchant_item_oid = 12345
 
 # Create the content attribute
@@ -1997,8 +2144,48 @@ Existing codes not present in the request body are deleted. New codes are insert
 
 ### Examples
 
+```ruby
+# Replace the full list of gated access codes for an item.
+#
+# A gated item can only be purchased by a customer who enters a valid access code at checkout.
+# This call changes data:
+#   - existing codes that are not in the request are DELETED
+#   - new codes are inserted
+#   - unchanged codes keep their merchant_item_gated_code_oid and created_dts
+#
+# To add codes without losing the current ones, call get_gated_codes() first and include those codes
+# in the request.  To create random codes, see generate_gated_codes.rb.
+#
+# merchant_item_oid is UltraCart's internal identifier for the item.  If you only know your item id,
+# call ItemApi.get_item_by_merchant_item_id() and read item.merchant_item_oid from the result.
 
-(No example for this operation).
+require_relative '../constants'
+require 'ultracart_api'
+
+begin
+  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
+
+  merchant_item_oid = 794919 # Baseball1 on the DEMO account
+
+  gated_codes_request = UltracartClient::ItemGatedCodesRequest.new(
+    gated_codes: [
+      UltracartClient::ItemGatedCode.new(code: 'SAMPLECODE123'),
+      UltracartClient::ItemGatedCode.new(code: 'SAMPLECODE456')
+    ]
+  )
+
+  api_response = item_api.replace_gated_codes(merchant_item_oid, gated_codes_request)
+
+  api_response.gated_codes.each do |gated_code|
+    p gated_code
+  end
+
+rescue UltracartClient::ApiError => e
+  puts 'An ApiError occurred. Please review the following error:'
+  p e
+  exit(1)
+end
+```
 
 
 #### Using the replace_gated_codes_with_http_info variant
@@ -2064,7 +2251,7 @@ begin
   digital_item_oid = insert_sample_digital_item()
 
   # Initialize the Item API
-  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
+  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # Retrieve the digital item
   api_response = item_api.get_digital_item(digital_item_oid)
@@ -2152,7 +2339,7 @@ begin
   item_id = insert_sample_item()
 
   # Initialize the Item API
-  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
+  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # See one of the getItem or getItems samples for possible expansion values
   # See also: https://www.ultracart.com/api/#resource_item.html
@@ -2256,7 +2443,7 @@ begin
   item_id2 = insert_sample_item()
 
   # Initialize the Item API
-  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
+  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # See one of the getItem or getItems samples for possible expansion values
   # See also: https://www.ultracart.com/api/#resource_item.html
@@ -2362,7 +2549,7 @@ begin
   review_oid = 123456 # This is the particular oid you wish to update.
 
   # Initialize the Item API
-  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY)
+  item_api = UltracartClient::ItemApi.new_using_api_key(Constants::API_KEY, Constants::VERIFY_SSL, Constants::DEBUG_MODE)
 
   # Retrieve the existing review
   review = item_api.get_review(merchant_item_oid, review_oid).review

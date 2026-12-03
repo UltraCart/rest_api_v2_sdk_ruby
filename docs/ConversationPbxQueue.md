@@ -35,6 +35,7 @@
 | **no_agent_available_say_voice** | **String** | The type of voice used to say text when no agent is available | [optional] |
 | **play_audio_uuid** | **String** | Audio played when customer enters a queue | [optional] |
 | **record_call** | **Boolean** | If true, any calls in this queue are recorded | [optional] |
+| **ring_all_available_agents** | **Boolean** | If true, a call to this queue rings every available agent at the same time and the first to answer gets it. If false, agents are offered the call one at a time, longest idle first. Not allowed on a queue with an AI agent. | [optional] |
 | **say** | **String** | Say text when a customer enters queue | [optional] |
 | **say_voice** | **String** | The type of voice to use when say text is spoken | [optional] |
 | **twilio_taskrouter_workflow_sid** | **String** | Twilio taskrouter workflow sid | [optional] |
@@ -83,6 +84,7 @@ instance = UltracartClient::ConversationPbxQueue.new(
   no_agent_available_say_voice: null,
   play_audio_uuid: null,
   record_call: null,
+  ring_all_available_agents: null,
   say: null,
   say_voice: null,
   twilio_taskrouter_workflow_sid: null,

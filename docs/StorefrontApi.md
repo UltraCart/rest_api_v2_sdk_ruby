@@ -202,7 +202,8 @@ Add to library
 ### Examples
 
 ```ruby
-# Internal API.  No samples are provided as merchants will never need this api method# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+# Internal API.  No samples are provided as merchants will never need this api method.
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
 ```
 
 
@@ -254,7 +255,8 @@ Apply library item to storefront.
 ### Examples
 
 ```ruby
-# Internal API.  No samples are provided as merchants will never need this api method# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+# Internal API.  No samples are provided as merchants will never need this api method.
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
 ```
 
 
@@ -306,7 +308,8 @@ Archive email list
 ### Examples
 
 ```ruby
-# Internal API.  No samples are provided as merchants will never need this api method# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+# Internal API.  No samples are provided as merchants will never need this api method.
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
 ```
 
 
@@ -359,7 +362,8 @@ Archive email segment
 ### Examples
 
 ```ruby
-# Internal API.  No samples are provided as merchants will never need this api method# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+# Internal API.  No samples are provided as merchants will never need this api method.
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
 ```
 
 
@@ -412,7 +416,8 @@ Back populate email flow
 ### Examples
 
 ```ruby
-# Internal API.  No samples are provided as merchants will never need this api method# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+# Internal API.  No samples are provided as merchants will never need this api method.
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
 ```
 
 
@@ -466,7 +471,8 @@ Check download of email segment
 ### Examples
 
 ```ruby
-# Internal API.  No samples are provided as merchants will never need this api method# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+# Internal API.  No samples are provided as merchants will never need this api method.
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
 ```
 
 
@@ -520,7 +526,8 @@ Clone email campaign
 ### Examples
 
 ```ruby
-# Internal API.  No samples are provided as merchants will never need this api method# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+# Internal API.  No samples are provided as merchants will never need this api method.
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
 ```
 
 
@@ -574,7 +581,8 @@ Clone email flow
 ### Examples
 
 ```ruby
-# Internal API.  No samples are provided as merchants will never need this api method# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+# Internal API.  No samples are provided as merchants will never need this api method.
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
 ```
 
 
@@ -628,7 +636,8 @@ Create email campaign
 ### Examples
 
 ```ruby
-# Internal API.  No samples are provided as merchants will never need this api method# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+# Internal API.  No samples are provided as merchants will never need this api method.
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
 ```
 
 
@@ -786,7 +795,8 @@ Create Twilio account
 ### Examples
 
 ```ruby
-# Internal API.  No samples are provided as merchants will never need this api method# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+# Internal API.  No samples are provided as merchants will never need this api method.
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
 ```
 
 
@@ -838,7 +848,8 @@ Delete email campaignFolder
 ### Examples
 
 ```ruby
-# Internal API.  No samples are provided as merchants will never need this api method# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+# Internal API.  No samples are provided as merchants will never need this api method.
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
 ```
 
 
@@ -891,7 +902,8 @@ Delete communication sequence stats
 ### Examples
 
 ```ruby
-# Internal API.  No samples are provided as merchants will never need this api method# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+# Internal API.  No samples are provided as merchants will never need this api method.
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
 ```
 
 
@@ -944,7 +956,8 @@ Delete email email
 ### Examples
 
 ```ruby
-# Internal API.  No samples are provided as merchants will never need this api method# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+# Internal API.  No samples are provided as merchants will never need this api method.
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
 ```
 
 
@@ -997,7 +1010,8 @@ Delete email flowFolder
 ### Examples
 
 ```ruby
-# Internal API.  No samples are provided as merchants will never need this api method# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+# Internal API.  No samples are provided as merchants will never need this api method.
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
 ```
 
 
@@ -1050,7 +1064,8 @@ Delete email list customer
 ### Examples
 
 ```ruby
-# Internal API.  No samples are provided as merchants will never need this api method# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+# Internal API.  No samples are provided as merchants will never need this api method.
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
 ```
 
 
@@ -1104,7 +1119,8 @@ Delete email ListSegmentFolder
 ### Examples
 
 ```ruby
-# Internal API.  No samples are provided as merchants will never need this api method# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+# Internal API.  No samples are provided as merchants will never need this api method.
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
 ```
 
 
@@ -1210,7 +1226,8 @@ delete email campaign
 ### Examples
 
 ```ruby
-# Internal API.  No samples are provided as merchants will never need this api method# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+# Internal API.  No samples are provided as merchants will never need this api method.
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
 ```
 
 
@@ -1315,7 +1332,7 @@ Delete file manager directory
 ### Examples
 
 ```ruby
-
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
 ```
 
 
@@ -1686,8 +1703,9 @@ Enrolls a single real customer (by email) into the communication sequence.  A cu
 
 ### Examples
 
-
-(No example for this operation).
+```ruby
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+```
 
 
 #### Using the enroll_commseq_customer_with_http_info variant
@@ -2378,8 +2396,9 @@ Get email merchant specific editor values
 
 ### Examples
 
-
-(No example for this operation).
+```ruby
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+```
 
 
 #### Using the get_email_commseq_editor_values_with_http_info variant
@@ -2965,8 +2984,9 @@ Paginated, date-boundable journey of every flow/campaign step a customer moved t
 
 ### Examples
 
-
-(No example for this operation).
+```ruby
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+```
 
 
 #### Using the get_email_customer_dispatch_logs_with_http_info variant
@@ -3239,8 +3259,9 @@ Entry-hop resolver for the customer-journey screen (AP0). Returns the esp_custom
 
 ### Examples
 
-
-(No example for this operation).
+```ruby
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+```
 
 
 #### Using the get_email_dispatch_log_customer_lookup_with_http_info variant
@@ -4563,8 +4584,9 @@ Get the review status of an email
 
 ### Examples
 
-
-(No example for this operation).
+```ruby
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+```
 
 
 #### Using the get_email_review_status_with_http_info variant
@@ -4617,8 +4639,9 @@ Returns one entry per requested email, in the order requested, so a caller polli
 
 ### Examples
 
-
-(No example for this operation).
+```ruby
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+```
 
 
 #### Using the get_email_review_statuses_multiple_with_http_info variant
@@ -5146,8 +5169,9 @@ Fetches and gunzips the full detail payload of one dispatch-log record (AP5 dril
 
 ### Examples
 
-
-(No example for this operation).
+```ruby
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+```
 
 
 #### Using the get_email_step_dispatch_log_detail_with_http_info variant
@@ -5203,8 +5227,9 @@ Paginated per-step dispatch activity with 90-day depth (AP3/AP4). Rows are lean 
 
 ### Examples
 
-
-(No example for this operation).
+```ruby
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
+```
 
 
 #### Using the get_email_step_dispatch_logs_with_http_info variant
@@ -9510,7 +9535,7 @@ Update email sending domain
 ### Examples
 
 ```ruby
-
+# Please see the README.md in this directory for an explanation about StoreFrontApi samples.
 ```
 
 
