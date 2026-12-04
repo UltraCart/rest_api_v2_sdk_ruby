@@ -34,6 +34,9 @@ module UltracartClient
     # Permission flag to allow this Agent to generate coupons based upon the agent prompt instructions
     attr_accessor :generate_coupon
 
+    # Permission flag to allow this Agent, when handling a Zoho Desk ticket that asks to cancel or skip, to hold subscription items that would rebill before staff have had one full business day with the ticket.
+    attr_accessor :hold_imminent_rebill
+
     attr_accessor :lookup_order_information
 
     attr_accessor :lookup_subscription_information
@@ -95,6 +98,7 @@ module UltracartClient
         :'custom_collections' => :'custom_collections',
         :'delay_subscription' => :'delay_subscription',
         :'generate_coupon' => :'generate_coupon',
+        :'hold_imminent_rebill' => :'hold_imminent_rebill',
         :'lookup_order_information' => :'lookup_order_information',
         :'lookup_subscription_information' => :'lookup_subscription_information',
         :'open_support_ticket' => :'open_support_ticket',
@@ -125,6 +129,7 @@ module UltracartClient
         :'custom_collections' => :'Array<ConversationVirtualAgentCapabilityCustomCollection>',
         :'delay_subscription' => :'Boolean',
         :'generate_coupon' => :'Boolean',
+        :'hold_imminent_rebill' => :'Boolean',
         :'lookup_order_information' => :'Boolean',
         :'lookup_subscription_information' => :'Boolean',
         :'open_support_ticket' => :'Boolean',
@@ -191,6 +196,10 @@ module UltracartClient
 
       if attributes.key?(:'generate_coupon')
         self.generate_coupon = attributes[:'generate_coupon']
+      end
+
+      if attributes.key?(:'hold_imminent_rebill')
+        self.hold_imminent_rebill = attributes[:'hold_imminent_rebill']
       end
 
       if attributes.key?(:'lookup_order_information')
@@ -281,6 +290,7 @@ module UltracartClient
           custom_collections == o.custom_collections &&
           delay_subscription == o.delay_subscription &&
           generate_coupon == o.generate_coupon &&
+          hold_imminent_rebill == o.hold_imminent_rebill &&
           lookup_order_information == o.lookup_order_information &&
           lookup_subscription_information == o.lookup_subscription_information &&
           open_support_ticket == o.open_support_ticket &&
@@ -304,7 +314,7 @@ module UltracartClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [access_custom_collections, access_storefront_and_item, cancel_subscription, custom_collection_oids, custom_collections, delay_subscription, generate_coupon, lookup_order_information, lookup_subscription_information, open_support_ticket, open_support_ticket_channel, open_support_ticket_channel_email, open_support_ticket_zoho_desk_department_id, pause_subscription, resume_subscription, transfer_chat_to_live_agent, update_subscription_credit_card, zoho_desk_available, zoho_desk_departments].hash
+      [access_custom_collections, access_storefront_and_item, cancel_subscription, custom_collection_oids, custom_collections, delay_subscription, generate_coupon, hold_imminent_rebill, lookup_order_information, lookup_subscription_information, open_support_ticket, open_support_ticket_channel, open_support_ticket_channel_email, open_support_ticket_zoho_desk_department_id, pause_subscription, resume_subscription, transfer_chat_to_live_agent, update_subscription_credit_card, zoho_desk_available, zoho_desk_departments].hash
     end
 
     # Builds the object from hash
