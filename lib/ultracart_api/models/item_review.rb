@@ -27,6 +27,9 @@ module UltracartClient
     # Merchant Reply (set to an empty string to remove)
     attr_accessor :merchant_reply
 
+    # Date/time the merchant reply was last changed
+    attr_accessor :merchant_reply_dts
+
     attr_accessor :order_id
 
     attr_accessor :overall
@@ -141,6 +144,7 @@ module UltracartClient
         :'helperful_no_votes' => :'helperful_no_votes',
         :'helpful_yes_votes' => :'helpful_yes_votes',
         :'merchant_reply' => :'merchant_reply',
+        :'merchant_reply_dts' => :'merchant_reply_dts',
         :'order_id' => :'order_id',
         :'overall' => :'overall',
         :'rating_name1' => :'rating_name1',
@@ -190,6 +194,7 @@ module UltracartClient
         :'helperful_no_votes' => :'Integer',
         :'helpful_yes_votes' => :'Integer',
         :'merchant_reply' => :'String',
+        :'merchant_reply_dts' => :'String',
         :'order_id' => :'String',
         :'overall' => :'Float',
         :'rating_name1' => :'String',
@@ -265,6 +270,10 @@ module UltracartClient
 
       if attributes.key?(:'merchant_reply')
         self.merchant_reply = attributes[:'merchant_reply']
+      end
+
+      if attributes.key?(:'merchant_reply_dts')
+        self.merchant_reply_dts = attributes[:'merchant_reply_dts']
       end
 
       if attributes.key?(:'order_id')
@@ -690,6 +699,7 @@ module UltracartClient
           helperful_no_votes == o.helperful_no_votes &&
           helpful_yes_votes == o.helpful_yes_votes &&
           merchant_reply == o.merchant_reply &&
+          merchant_reply_dts == o.merchant_reply_dts &&
           order_id == o.order_id &&
           overall == o.overall &&
           rating_name1 == o.rating_name1 &&
@@ -734,7 +744,7 @@ module UltracartClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [customer_profile_oid, featured, helperful_no_votes, helpful_yes_votes, merchant_reply, order_id, overall, rating_name1, rating_name10, rating_name2, rating_name3, rating_name4, rating_name5, rating_name6, rating_name7, rating_name8, rating_name9, rating_score1, rating_score10, rating_score2, rating_score3, rating_score4, rating_score5, rating_score6, rating_score7, rating_score8, rating_score9, recommend_store_to_friend, recommend_to_friend, review, review_oid, reviewed_nickname, reviewer_email, reviewer_location, status, store_feedback, submitted_dts, title].hash
+      [customer_profile_oid, featured, helperful_no_votes, helpful_yes_votes, merchant_reply, merchant_reply_dts, order_id, overall, rating_name1, rating_name10, rating_name2, rating_name3, rating_name4, rating_name5, rating_name6, rating_name7, rating_name8, rating_name9, rating_score1, rating_score10, rating_score2, rating_score3, rating_score4, rating_score5, rating_score6, rating_score7, rating_score8, rating_score9, recommend_store_to_friend, recommend_to_friend, review, review_oid, reviewed_nickname, reviewer_email, reviewer_location, status, store_feedback, submitted_dts, title].hash
     end
 
     # Builds the object from hash

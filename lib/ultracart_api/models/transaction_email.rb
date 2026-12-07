@@ -57,6 +57,21 @@ module UltracartClient
     # Size of file in friendly description
     attr_accessor :size
 
+    # SMS message body.  Supports the same handlebar variables as the email template.
+    attr_accessor :sms_content
+
+    # True if an SMS message should be sent for this notification.  Defaults to false.  If omitted on update, the SMS settings are left unchanged.
+    attr_accessor :sms_enabled
+
+    # The uuid of the Twilio account used to send the SMS message
+    attr_accessor :sms_esp_twilio_uuid
+
+    # The Twilio phone number (E.164 format) the SMS message is sent from
+    attr_accessor :sms_phone_number
+
+    # True if this notification can send SMS messages
+    attr_accessor :sms_supported
+
     # Internal identifier used to store and retrieve template from filesystem
     attr_accessor :store_front_fs_directory_oid
 
@@ -92,6 +107,11 @@ module UltracartClient
         :'options' => :'options',
         :'path' => :'path',
         :'size' => :'size',
+        :'sms_content' => :'sms_content',
+        :'sms_enabled' => :'sms_enabled',
+        :'sms_esp_twilio_uuid' => :'sms_esp_twilio_uuid',
+        :'sms_phone_number' => :'sms_phone_number',
+        :'sms_supported' => :'sms_supported',
         :'store_front_fs_directory_oid' => :'store_front_fs_directory_oid',
         :'store_front_fs_file_oid' => :'store_front_fs_file_oid',
         :'subject' => :'subject',
@@ -123,6 +143,11 @@ module UltracartClient
         :'options' => :'Array<TransactionEmailOption>',
         :'path' => :'String',
         :'size' => :'String',
+        :'sms_content' => :'String',
+        :'sms_enabled' => :'Boolean',
+        :'sms_esp_twilio_uuid' => :'String',
+        :'sms_phone_number' => :'String',
+        :'sms_supported' => :'Boolean',
         :'store_front_fs_directory_oid' => :'Integer',
         :'store_front_fs_file_oid' => :'Integer',
         :'subject' => :'String',
@@ -213,6 +238,26 @@ module UltracartClient
         self.size = attributes[:'size']
       end
 
+      if attributes.key?(:'sms_content')
+        self.sms_content = attributes[:'sms_content']
+      end
+
+      if attributes.key?(:'sms_enabled')
+        self.sms_enabled = attributes[:'sms_enabled']
+      end
+
+      if attributes.key?(:'sms_esp_twilio_uuid')
+        self.sms_esp_twilio_uuid = attributes[:'sms_esp_twilio_uuid']
+      end
+
+      if attributes.key?(:'sms_phone_number')
+        self.sms_phone_number = attributes[:'sms_phone_number']
+      end
+
+      if attributes.key?(:'sms_supported')
+        self.sms_supported = attributes[:'sms_supported']
+      end
+
       if attributes.key?(:'store_front_fs_directory_oid')
         self.store_front_fs_directory_oid = attributes[:'store_front_fs_directory_oid']
       end
@@ -270,6 +315,11 @@ module UltracartClient
           options == o.options &&
           path == o.path &&
           size == o.size &&
+          sms_content == o.sms_content &&
+          sms_enabled == o.sms_enabled &&
+          sms_esp_twilio_uuid == o.sms_esp_twilio_uuid &&
+          sms_phone_number == o.sms_phone_number &&
+          sms_supported == o.sms_supported &&
           store_front_fs_directory_oid == o.store_front_fs_directory_oid &&
           store_front_fs_file_oid == o.store_front_fs_file_oid &&
           subject == o.subject &&
@@ -287,7 +337,7 @@ module UltracartClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [content, esp_domain_uuid, esp_friendly_name, esp_user, file_exists, file_name, group, handlebar_variables, invalid, last_modified, library_item_oid, options, path, size, store_front_fs_directory_oid, store_front_fs_file_oid, subject, syntax_errors, template_path_relative_path, theme_relative_path].hash
+      [content, esp_domain_uuid, esp_friendly_name, esp_user, file_exists, file_name, group, handlebar_variables, invalid, last_modified, library_item_oid, options, path, size, sms_content, sms_enabled, sms_esp_twilio_uuid, sms_phone_number, sms_supported, store_front_fs_directory_oid, store_front_fs_file_oid, subject, syntax_errors, template_path_relative_path, theme_relative_path].hash
     end
 
     # Builds the object from hash
