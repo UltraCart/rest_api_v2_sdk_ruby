@@ -21,14 +21,40 @@ module UltracartClient
     # Font size as a number without units, for example 16.  Empty means the theme decides.
     attr_accessor :size
 
+    # CSS font style, normal or italic.  Empty means the theme decides.  Applied wherever the slot's family and weight apply.
+    attr_accessor :style
+
     # CSS font weight, for example 400 or bold.  Empty means the theme decides.
     attr_accessor :weight
+
+    class EnumAttributeValidator
+      attr_reader :datatype
+      attr_reader :allowable_values
+
+      def initialize(datatype, allowable_values)
+        @allowable_values = allowable_values.map do |value|
+          case datatype.to_s
+          when /Integer/i
+            value.to_i
+          when /Float/i
+            value.to_f
+          else
+            value
+          end
+        end
+      end
+
+      def valid?(value)
+        !value || allowable_values.include?(value)
+      end
+    end
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'families' => :'families',
         :'size' => :'size',
+        :'style' => :'style',
         :'weight' => :'weight'
       }
     end
@@ -43,6 +69,7 @@ module UltracartClient
       {
         :'families' => :'Array<SfvbThemeFontFamily>',
         :'size' => :'String',
+        :'style' => :'String',
         :'weight' => :'String'
       }
     end
@@ -78,6 +105,10 @@ module UltracartClient
         self.size = attributes[:'size']
       end
 
+      if attributes.key?(:'style')
+        self.style = attributes[:'style']
+      end
+
       if attributes.key?(:'weight')
         self.weight = attributes[:'weight']
       end
@@ -93,7 +124,19 @@ module UltracartClient
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     def valid?
+      style_validator = EnumAttributeValidator.new('String', ["", "normal", "italic"])
+      return false unless style_validator.valid?(@style)
       true
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] style Object to be assigned
+    def style=(style)
+      validator = EnumAttributeValidator.new('String', ["", "normal", "italic"])
+      unless validator.valid?(style)
+        fail ArgumentError, "invalid value for \"style\", must be one of #{validator.allowable_values}."
+      end
+      @style = style
     end
 
     # Checks equality by comparing each attribute.
@@ -103,6 +146,7 @@ module UltracartClient
       self.class == o.class &&
           families == o.families &&
           size == o.size &&
+          style == o.style &&
           weight == o.weight
     end
 
@@ -115,7 +159,7 @@ module UltracartClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [families, size, weight].hash
+      [families, size, style, weight].hash
     end
 
     # Builds the object from hash
