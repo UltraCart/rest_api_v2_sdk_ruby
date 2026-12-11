@@ -60,6 +60,8 @@
 | **send_signup_notification** | **Boolean** | Send signup notification, if true during customer creation, will send a notification. | [optional] |
 | **shipping** | [**Array&lt;CustomerShipping&gt;**](CustomerShipping.md) | Shipping addresses for this customer | [optional] |
 | **signup_dts** | **String** | Signup date | [optional] |
+| **signup_storefront_host_name** | **String** | StoreFront host name the customer signed up through (wholesale signup) | [optional] |
+| **signup_storefront_oid** | **Integer** | StoreFront oid the customer signed up through (wholesale signup) | [optional] |
 | **software_entitlements** | [**Array&lt;CustomerSoftwareEntitlement&gt;**](CustomerSoftwareEntitlement.md) | Software entitlements owned by this customer | [optional] |
 | **suppress_buysafe** | **Boolean** | Suppress buySAFE (deprecated) | [optional] |
 | **tags** | [**Array&lt;CustomerTag&gt;**](CustomerTag.md) | Tags for this customer | [optional] |
@@ -134,6 +136,8 @@ instance = UltracartClient::Customer.new(
   send_signup_notification: null,
   shipping: null,
   signup_dts: null,
+  signup_storefront_host_name: null,
+  signup_storefront_oid: null,
   software_entitlements: null,
   suppress_buysafe: null,
   tags: null,

@@ -176,6 +176,12 @@ module UltracartClient
     # Signup date
     attr_accessor :signup_dts
 
+    # StoreFront host name the customer signed up through (wholesale signup)
+    attr_accessor :signup_storefront_host_name
+
+    # StoreFront oid the customer signed up through (wholesale signup)
+    attr_accessor :signup_storefront_oid
+
     # Software entitlements owned by this customer
     attr_accessor :software_entitlements
 
@@ -267,6 +273,8 @@ module UltracartClient
         :'send_signup_notification' => :'send_signup_notification',
         :'shipping' => :'shipping',
         :'signup_dts' => :'signup_dts',
+        :'signup_storefront_host_name' => :'signup_storefront_host_name',
+        :'signup_storefront_oid' => :'signup_storefront_oid',
         :'software_entitlements' => :'software_entitlements',
         :'suppress_buysafe' => :'suppress_buysafe',
         :'tags' => :'tags',
@@ -345,6 +353,8 @@ module UltracartClient
         :'send_signup_notification' => :'Boolean',
         :'shipping' => :'Array<CustomerShipping>',
         :'signup_dts' => :'String',
+        :'signup_storefront_host_name' => :'String',
+        :'signup_storefront_oid' => :'Integer',
         :'software_entitlements' => :'Array<CustomerSoftwareEntitlement>',
         :'suppress_buysafe' => :'Boolean',
         :'tags' => :'Array<CustomerTag>',
@@ -620,6 +630,14 @@ module UltracartClient
 
       if attributes.key?(:'signup_dts')
         self.signup_dts = attributes[:'signup_dts']
+      end
+
+      if attributes.key?(:'signup_storefront_host_name')
+        self.signup_storefront_host_name = attributes[:'signup_storefront_host_name']
+      end
+
+      if attributes.key?(:'signup_storefront_oid')
+        self.signup_storefront_oid = attributes[:'signup_storefront_oid']
       end
 
       if attributes.key?(:'software_entitlements')
@@ -940,6 +958,8 @@ module UltracartClient
           send_signup_notification == o.send_signup_notification &&
           shipping == o.shipping &&
           signup_dts == o.signup_dts &&
+          signup_storefront_host_name == o.signup_storefront_host_name &&
+          signup_storefront_oid == o.signup_storefront_oid &&
           software_entitlements == o.software_entitlements &&
           suppress_buysafe == o.suppress_buysafe &&
           tags == o.tags &&
@@ -962,7 +982,7 @@ module UltracartClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [activity, affiliate_oid, allow_3rd_party_billing, allow_cod, allow_drop_shipping, allow_purchase_order, allow_quote_request, allow_selection_of_address_type, attachments, auto_approve_cod, auto_approve_purchase_order, automatic_merchant_notes, billing, birth_date, business_notes, cards, cc_emails, customer_profile_oid, dhl_account_number, dhl_duty_account_number, do_not_send_mail, edi, email, exempt_shipping_handling_charge, fax, fedex_account_number, free_shipping, free_shipping_minimum, last_modified_by, last_modified_dts, loyalty, maximum_item_count, merchant_id, minimum_item_count, minimum_subtotal, no_coupons, no_free_shipping, no_realtime_charge, orders, orders_summary, password, pricing_tiers, privacy, properties, qb_class, qb_code, qb_tax_exemption_reason_code, quickbooks_online_customer_id, quotes, quotes_summary, referral_source, reviewer, sales_rep_code, send_signup_notification, shipping, signup_dts, software_entitlements, suppress_buysafe, tags, tax_codes, tax_exempt, tax_id, terms, track_separately, unapproved, ups_account_number, website_url].hash
+      [activity, affiliate_oid, allow_3rd_party_billing, allow_cod, allow_drop_shipping, allow_purchase_order, allow_quote_request, allow_selection_of_address_type, attachments, auto_approve_cod, auto_approve_purchase_order, automatic_merchant_notes, billing, birth_date, business_notes, cards, cc_emails, customer_profile_oid, dhl_account_number, dhl_duty_account_number, do_not_send_mail, edi, email, exempt_shipping_handling_charge, fax, fedex_account_number, free_shipping, free_shipping_minimum, last_modified_by, last_modified_dts, loyalty, maximum_item_count, merchant_id, minimum_item_count, minimum_subtotal, no_coupons, no_free_shipping, no_realtime_charge, orders, orders_summary, password, pricing_tiers, privacy, properties, qb_class, qb_code, qb_tax_exemption_reason_code, quickbooks_online_customer_id, quotes, quotes_summary, referral_source, reviewer, sales_rep_code, send_signup_notification, shipping, signup_dts, signup_storefront_host_name, signup_storefront_oid, software_entitlements, suppress_buysafe, tags, tax_codes, tax_exempt, tax_id, terms, track_separately, unapproved, ups_account_number, website_url].hash
     end
 
     # Builds the object from hash
