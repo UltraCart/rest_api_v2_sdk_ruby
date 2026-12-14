@@ -15,7 +15,7 @@ require 'time'
 
 module UltracartClient
   class SfvbItemTranslationWriteRequest
-    # title or extended_description.
+    # title, extended_description, or the word attribute, a colon and an attribute's name, for a text or HTML item attribute.  An attribute's translation shows only where the template renders it with getAttributeValueI18N or getAttributeI18N.
     attr_accessor :field
 
     # The language code, such as CHI, or its two-letter code.  Must be enabled on the storefront.
@@ -29,28 +29,6 @@ module UltracartClient
 
     # The hand translation.  An empty string removes the translation in both stores so machine translation fills it again.
     attr_accessor :text
-
-    class EnumAttributeValidator
-      attr_reader :datatype
-      attr_reader :allowable_values
-
-      def initialize(datatype, allowable_values)
-        @allowable_values = allowable_values.map do |value|
-          case datatype.to_s
-          when /Integer/i
-            value.to_i
-          when /Float/i
-            value.to_f
-          else
-            value
-          end
-        end
-      end
-
-      def valid?(value)
-        !value || allowable_values.include?(value)
-      end
-    end
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
@@ -131,19 +109,7 @@ module UltracartClient
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     def valid?
-      field_validator = EnumAttributeValidator.new('String', ["title", "extended_description"])
-      return false unless field_validator.valid?(@field)
       true
-    end
-
-    # Custom attribute writer method checking allowed values (enum).
-    # @param [Object] field Object to be assigned
-    def field=(field)
-      validator = EnumAttributeValidator.new('String', ["title", "extended_description"])
-      unless validator.valid?(field)
-        fail ArgumentError, "invalid value for \"field\", must be one of #{validator.allowable_values}."
-      end
-      @field = field
     end
 
     # Checks equality by comparing each attribute.

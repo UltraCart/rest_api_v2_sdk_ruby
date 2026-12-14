@@ -18,7 +18,7 @@ module UltracartClient
     # The current_sha256 the dry run answered for this row.  Required to apply.
     attr_accessor :current_sha256
 
-    # title or extended_description.
+    # title, extended_description, or the word attribute, a colon and an attribute's name, for a text or HTML item attribute.  An attribute's translation shows only where the template renders it with getAttributeValueI18N or getAttributeI18N.
     attr_accessor :field
 
     # The language code.  To apply, send the code the dry run answered.
@@ -32,28 +32,6 @@ module UltracartClient
 
     # The hand translation.  Must not be empty.
     attr_accessor :text
-
-    class EnumAttributeValidator
-      attr_reader :datatype
-      attr_reader :allowable_values
-
-      def initialize(datatype, allowable_values)
-        @allowable_values = allowable_values.map do |value|
-          case datatype.to_s
-          when /Integer/i
-            value.to_i
-          when /Float/i
-            value.to_f
-          else
-            value
-          end
-        end
-      end
-
-      def valid?(value)
-        !value || allowable_values.include?(value)
-      end
-    end
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
@@ -140,19 +118,7 @@ module UltracartClient
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     def valid?
-      field_validator = EnumAttributeValidator.new('String', ["title", "extended_description"])
-      return false unless field_validator.valid?(@field)
       true
-    end
-
-    # Custom attribute writer method checking allowed values (enum).
-    # @param [Object] field Object to be assigned
-    def field=(field)
-      validator = EnumAttributeValidator.new('String', ["title", "extended_description"])
-      unless validator.valid?(field)
-        fail ArgumentError, "invalid value for \"field\", must be one of #{validator.allowable_values}."
-      end
-      @field = field
     end
 
     # Checks equality by comparing each attribute.
