@@ -15,6 +15,9 @@ require 'time'
 
 module UltracartClient
   class SfvbRedirectDeleteRowResult
+    # True when the rule's source is left out of the generated sitemap, for a backup.  Left out means false.
+    attr_accessor :exclude_from_sitemap
+
     # The rule's current hash.  Absent when not_found.
     attr_accessor :hash_sha256
 
@@ -64,6 +67,7 @@ module UltracartClient
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'exclude_from_sitemap' => :'exclude_from_sitemap',
         :'hash_sha256' => :'hash_sha256',
         :'note' => :'note',
         :'redirect_id' => :'redirect_id',
@@ -83,6 +87,7 @@ module UltracartClient
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'exclude_from_sitemap' => :'Boolean',
         :'hash_sha256' => :'String',
         :'note' => :'String',
         :'redirect_id' => :'Integer',
@@ -114,6 +119,10 @@ module UltracartClient
         end
         h[k.to_sym] = v
       }
+
+      if attributes.key?(:'exclude_from_sitemap')
+        self.exclude_from_sitemap = attributes[:'exclude_from_sitemap']
+      end
 
       if attributes.key?(:'hash_sha256')
         self.hash_sha256 = attributes[:'hash_sha256']
@@ -178,6 +187,7 @@ module UltracartClient
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          exclude_from_sitemap == o.exclude_from_sitemap &&
           hash_sha256 == o.hash_sha256 &&
           note == o.note &&
           redirect_id == o.redirect_id &&
@@ -197,7 +207,7 @@ module UltracartClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [hash_sha256, note, redirect_id, result, source, status, target, type].hash
+      [exclude_from_sitemap, hash_sha256, note, redirect_id, result, source, status, target, type].hash
     end
 
     # Builds the object from hash
