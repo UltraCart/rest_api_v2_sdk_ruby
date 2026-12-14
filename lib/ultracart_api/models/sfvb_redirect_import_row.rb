@@ -24,6 +24,9 @@ module UltracartClient
     # The path to catch.
     attr_accessor :source
 
+    # 301 (permanent) or 302 (temporary).  Left out means 301.
+    attr_accessor :status
+
     # Where to send it.
     attr_accessor :target
 
@@ -33,6 +36,7 @@ module UltracartClient
         :'exclude_from_sitemap' => :'exclude_from_sitemap',
         :'note' => :'note',
         :'source' => :'source',
+        :'status' => :'status',
         :'target' => :'target'
       }
     end
@@ -48,6 +52,7 @@ module UltracartClient
         :'exclude_from_sitemap' => :'Boolean',
         :'note' => :'String',
         :'source' => :'String',
+        :'status' => :'String',
         :'target' => :'String'
       }
     end
@@ -85,6 +90,10 @@ module UltracartClient
         self.source = attributes[:'source']
       end
 
+      if attributes.key?(:'status')
+        self.status = attributes[:'status']
+      end
+
       if attributes.key?(:'target')
         self.target = attributes[:'target']
       end
@@ -111,6 +120,7 @@ module UltracartClient
           exclude_from_sitemap == o.exclude_from_sitemap &&
           note == o.note &&
           source == o.source &&
+          status == o.status &&
           target == o.target
     end
 
@@ -123,7 +133,7 @@ module UltracartClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [exclude_from_sitemap, note, source, target].hash
+      [exclude_from_sitemap, note, source, status, target].hash
     end
 
     # Builds the object from hash

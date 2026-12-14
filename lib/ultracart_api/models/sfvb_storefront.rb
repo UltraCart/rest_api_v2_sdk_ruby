@@ -21,6 +21,9 @@ module UltracartClient
     # Host name of the storefront.
     attr_accessor :host_name
 
+    # True when the storefront is locked, so the public sees the coming soon page.  Left out means false.  The merchant locks and unlocks it in the admin, on the StoreFront General tab.  The unlock password is never returned.
+    attr_accessor :locked
+
     # StoreFront oid.
     attr_accessor :storefront_oid
 
@@ -29,6 +32,7 @@ module UltracartClient
       {
         :'active_theme_oid' => :'active_theme_oid',
         :'host_name' => :'host_name',
+        :'locked' => :'locked',
         :'storefront_oid' => :'storefront_oid'
       }
     end
@@ -43,6 +47,7 @@ module UltracartClient
       {
         :'active_theme_oid' => :'Integer',
         :'host_name' => :'String',
+        :'locked' => :'Boolean',
         :'storefront_oid' => :'Integer'
       }
     end
@@ -76,6 +81,10 @@ module UltracartClient
         self.host_name = attributes[:'host_name']
       end
 
+      if attributes.key?(:'locked')
+        self.locked = attributes[:'locked']
+      end
+
       if attributes.key?(:'storefront_oid')
         self.storefront_oid = attributes[:'storefront_oid']
       end
@@ -101,6 +110,7 @@ module UltracartClient
       self.class == o.class &&
           active_theme_oid == o.active_theme_oid &&
           host_name == o.host_name &&
+          locked == o.locked &&
           storefront_oid == o.storefront_oid
     end
 
@@ -113,7 +123,7 @@ module UltracartClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [active_theme_oid, host_name, storefront_oid].hash
+      [active_theme_oid, host_name, locked, storefront_oid].hash
     end
 
     # Builds the object from hash
