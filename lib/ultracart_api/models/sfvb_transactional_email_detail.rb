@@ -21,7 +21,7 @@ module UltracartClient
     # The HTML template file, such as receipt_html.vm.
     attr_accessor :file_name
 
-    # The hash of the subject, the options and the sender.  Send it as If-Match to change them.
+    # The hash of the subject, the options, the sender and the text message.  Send it as If-Match to change them.
     attr_accessor :hash_sha256
 
     # The display name, such as Order - Receipt.
@@ -31,6 +31,8 @@ module UltracartClient
 
     # Every storefront on this account that shares the sender, this one included.
     attr_accessor :sender_shared_with
+
+    attr_accessor :sms
 
     # The subject line.
     attr_accessor :subject
@@ -44,6 +46,7 @@ module UltracartClient
         :'name' => :'name',
         :'sender' => :'sender',
         :'sender_shared_with' => :'sender_shared_with',
+        :'sms' => :'sms',
         :'subject' => :'subject'
       }
     end
@@ -62,6 +65,7 @@ module UltracartClient
         :'name' => :'String',
         :'sender' => :'SfvbTransactionalSender',
         :'sender_shared_with' => :'Array<String>',
+        :'sms' => :'SfvbTransactionalSms',
         :'subject' => :'String'
       }
     end
@@ -115,6 +119,10 @@ module UltracartClient
         end
       end
 
+      if attributes.key?(:'sms')
+        self.sms = attributes[:'sms']
+      end
+
       if attributes.key?(:'subject')
         self.subject = attributes[:'subject']
       end
@@ -144,6 +152,7 @@ module UltracartClient
           name == o.name &&
           sender == o.sender &&
           sender_shared_with == o.sender_shared_with &&
+          sms == o.sms &&
           subject == o.subject
     end
 
@@ -156,7 +165,7 @@ module UltracartClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [delivery_options, file_name, hash_sha256, name, sender, sender_shared_with, subject].hash
+      [delivery_options, file_name, hash_sha256, name, sender, sender_shared_with, sms, subject].hash
     end
 
     # Builds the object from hash

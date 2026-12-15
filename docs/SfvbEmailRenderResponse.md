@@ -9,6 +9,7 @@
 | **order_id** | **String** | The order the email rendered with, when it used one. | [optional] |
 | **order_source** | **String** | Where that order came from.  test (the order given), dummy (made up) or none. | [optional] |
 | **preview_text** | **String** | The preview text an inbox shows after the subject, when the email has one. | [optional] |
+| **sms** | [**SfvbEmailRenderSms**](SfvbEmailRenderSms.md) |  | [optional] |
 | **subject** | **String** | The subject line. | [optional] |
 | **text** | **String** | The plain text body. | [optional] |
 | **validation** | [**SfvbValidationResponse**](SfvbValidationResponse.md) |  | [optional] |
@@ -25,6 +26,7 @@ instance = UltracartClient::SfvbEmailRenderResponse.new(
   order_id: null,
   order_source: null,
   preview_text: null,
+  sms: null,
   subject: null,
   text: null,
   validation: null,

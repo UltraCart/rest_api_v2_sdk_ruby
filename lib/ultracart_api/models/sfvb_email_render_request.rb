@@ -27,13 +27,17 @@ module UltracartClient
     # A test order to render the email with.  Real orders are refused.  Without one, an order email renders with a made up order.
     attr_accessor :order_id
 
+    # For a transactional email, a draft text message to render instead of the saved one.  Nothing is saved.
+    attr_accessor :sms_content
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'cart_item_ids' => :'cart_item_ids',
         :'cjson' => :'cjson',
         :'customer_name' => :'customer_name',
-        :'order_id' => :'order_id'
+        :'order_id' => :'order_id',
+        :'sms_content' => :'sms_content'
       }
     end
 
@@ -48,7 +52,8 @@ module UltracartClient
         :'cart_item_ids' => :'Array<String>',
         :'cjson' => :'String',
         :'customer_name' => :'String',
-        :'order_id' => :'String'
+        :'order_id' => :'String',
+        :'sms_content' => :'String'
       }
     end
 
@@ -90,6 +95,10 @@ module UltracartClient
       if attributes.key?(:'order_id')
         self.order_id = attributes[:'order_id']
       end
+
+      if attributes.key?(:'sms_content')
+        self.sms_content = attributes[:'sms_content']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -113,7 +122,8 @@ module UltracartClient
           cart_item_ids == o.cart_item_ids &&
           cjson == o.cjson &&
           customer_name == o.customer_name &&
-          order_id == o.order_id
+          order_id == o.order_id &&
+          sms_content == o.sms_content
     end
 
     # @see the `==` method
@@ -125,7 +135,7 @@ module UltracartClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [cart_item_ids, cjson, customer_name, order_id].hash
+      [cart_item_ids, cjson, customer_name, order_id, sms_content].hash
     end
 
     # Builds the object from hash

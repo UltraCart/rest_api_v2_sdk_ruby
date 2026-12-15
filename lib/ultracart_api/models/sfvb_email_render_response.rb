@@ -30,6 +30,8 @@ module UltracartClient
     # The preview text an inbox shows after the subject, when the email has one.
     attr_accessor :preview_text
 
+    attr_accessor :sms
+
     # The subject line.
     attr_accessor :subject
 
@@ -49,6 +51,7 @@ module UltracartClient
         :'order_id' => :'order_id',
         :'order_source' => :'order_source',
         :'preview_text' => :'preview_text',
+        :'sms' => :'sms',
         :'subject' => :'subject',
         :'text' => :'text',
         :'validation' => :'validation',
@@ -69,6 +72,7 @@ module UltracartClient
         :'order_id' => :'String',
         :'order_source' => :'String',
         :'preview_text' => :'String',
+        :'sms' => :'SfvbEmailRenderSms',
         :'subject' => :'String',
         :'text' => :'String',
         :'validation' => :'SfvbValidationResponse',
@@ -117,6 +121,10 @@ module UltracartClient
         self.preview_text = attributes[:'preview_text']
       end
 
+      if attributes.key?(:'sms')
+        self.sms = attributes[:'sms']
+      end
+
       if attributes.key?(:'subject')
         self.subject = attributes[:'subject']
       end
@@ -159,6 +167,7 @@ module UltracartClient
           order_id == o.order_id &&
           order_source == o.order_source &&
           preview_text == o.preview_text &&
+          sms == o.sms &&
           subject == o.subject &&
           text == o.text &&
           validation == o.validation &&
@@ -174,7 +183,7 @@ module UltracartClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [draft, html, order_id, order_source, preview_text, subject, text, validation, warnings].hash
+      [draft, html, order_id, order_source, preview_text, sms, subject, text, validation, warnings].hash
     end
 
     # Builds the object from hash

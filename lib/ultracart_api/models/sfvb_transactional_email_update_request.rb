@@ -30,6 +30,15 @@ module UltracartClient
     # The part of the from address before the at sign.
     attr_accessor :sending_user
 
+    # The text message, using only this notification's tokens.
+    attr_accessor :sms_content
+
+    # True to send the text message, false to stop.  Turning it on with no number uses the storefront's SMS number, and with no message saves the stock one.
+    attr_accessor :sms_enabled
+
+    # A phone number (E.164) on the account's Twilio account to send the text from.
+    attr_accessor :sms_phone_number
+
     # The subject line, 1 to 150 characters.
     attr_accessor :subject
 
@@ -41,6 +50,9 @@ module UltracartClient
         :'sending_domain_uuid' => :'sending_domain_uuid',
         :'sending_name' => :'sending_name',
         :'sending_user' => :'sending_user',
+        :'sms_content' => :'sms_content',
+        :'sms_enabled' => :'sms_enabled',
+        :'sms_phone_number' => :'sms_phone_number',
         :'subject' => :'subject'
       }
     end
@@ -58,6 +70,9 @@ module UltracartClient
         :'sending_domain_uuid' => :'String',
         :'sending_name' => :'String',
         :'sending_user' => :'String',
+        :'sms_content' => :'String',
+        :'sms_enabled' => :'Boolean',
+        :'sms_phone_number' => :'String',
         :'subject' => :'String'
       }
     end
@@ -105,6 +120,18 @@ module UltracartClient
         self.sending_user = attributes[:'sending_user']
       end
 
+      if attributes.key?(:'sms_content')
+        self.sms_content = attributes[:'sms_content']
+      end
+
+      if attributes.key?(:'sms_enabled')
+        self.sms_enabled = attributes[:'sms_enabled']
+      end
+
+      if attributes.key?(:'sms_phone_number')
+        self.sms_phone_number = attributes[:'sms_phone_number']
+      end
+
       if attributes.key?(:'subject')
         self.subject = attributes[:'subject']
       end
@@ -133,6 +160,9 @@ module UltracartClient
           sending_domain_uuid == o.sending_domain_uuid &&
           sending_name == o.sending_name &&
           sending_user == o.sending_user &&
+          sms_content == o.sms_content &&
+          sms_enabled == o.sms_enabled &&
+          sms_phone_number == o.sms_phone_number &&
           subject == o.subject
     end
 
@@ -145,7 +175,7 @@ module UltracartClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [delivery_options, dry_run, sending_domain_uuid, sending_name, sending_user, subject].hash
+      [delivery_options, dry_run, sending_domain_uuid, sending_name, sending_user, sms_content, sms_enabled, sms_phone_number, subject].hash
     end
 
     # Builds the object from hash
