@@ -7671,7 +7671,7 @@ end
 
 ## get_sfvb_order_page_view_history
 
-> <SfvbOrderPageViewHistoryResponse> get_sfvb_order_page_view_history(storefront_oid, order_id)
+> <SfvbOrderPageViewHistoryResponse> get_sfvb_order_page_view_history(storefront_oid, order_id, opts)
 
 Read an order's page view history and the analytics provider events of its session
 
@@ -7688,12 +7688,12 @@ The pages the shopper viewed before buying, in time order, with any upsell close
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<SfvbOrderPageViewHistoryResponse>, Integer, Hash)> get_sfvb_order_page_view_history_with_http_info(storefront_oid, order_id)
+> <Array(<SfvbOrderPageViewHistoryResponse>, Integer, Hash)> get_sfvb_order_page_view_history_with_http_info(storefront_oid, order_id, opts)
 
 ```ruby
 begin
   # Read an order's page view history and the analytics provider events of its session
-  data, status_code, headers = api_instance.get_sfvb_order_page_view_history_with_http_info(storefront_oid, order_id)
+  data, status_code, headers = api_instance.get_sfvb_order_page_view_history_with_http_info(storefront_oid, order_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <SfvbOrderPageViewHistoryResponse>
@@ -7708,6 +7708,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **storefront_oid** | **Integer** |  |  |
 | **order_id** | **String** |  |  |
+| **approval_id** | **String** | The approval_id of an approved order.pii_read request naming this order, to include customer details.  Optional; without it nothing that may identify the shopper is returned.  See POST /sfvb/approvals. | [optional] |
 
 ### Return type
 

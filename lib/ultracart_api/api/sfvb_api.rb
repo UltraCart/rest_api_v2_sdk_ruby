@@ -9719,6 +9719,7 @@ module UltracartClient
     # @param storefront_oid [Integer] 
     # @param order_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :approval_id The approval_id of an approved order.pii_read request naming this order, to include customer details.  Optional; without it nothing that may identify the shopper is returned.  See POST /sfvb/approvals.
     # @return [SfvbOrderPageViewHistoryResponse]
     def get_sfvb_order_page_view_history(storefront_oid, order_id, opts = {})
       data, _status_code, _headers = get_sfvb_order_page_view_history_with_http_info(storefront_oid, order_id, opts)
@@ -9730,6 +9731,7 @@ module UltracartClient
     # @param storefront_oid [Integer] 
     # @param order_id [String] 
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :approval_id The approval_id of an approved order.pii_read request naming this order, to include customer details.  Optional; without it nothing that may identify the shopper is returned.  See POST /sfvb/approvals.
     # @return [Array<(SfvbOrderPageViewHistoryResponse, Integer, Hash)>] SfvbOrderPageViewHistoryResponse data, response status code and response headers
     def get_sfvb_order_page_view_history_with_http_info(storefront_oid, order_id, opts = {})
       if @api_client.config.debugging
@@ -9754,6 +9756,7 @@ module UltracartClient
       header_params['X-UltraCart-Api-Version'] = @api_client.select_header_api_version()
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      header_params[:'Approval-Id'] = opts[:'approval_id'] if !opts[:'approval_id'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
