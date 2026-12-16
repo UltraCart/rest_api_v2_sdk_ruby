@@ -54,6 +54,9 @@ module UltracartClient
     # For page.move, where the page goes, exactly as the move will send it.  path is the page as it is now.
     attr_accessor :new_path
 
+    # For order.pii_read, the orders whose customer details the AI agent may read, up to 25, all placed on the approval's storefront.  The approval covers any number of reads of them for one hour.
+    attr_accessor :order_ids
+
     # For page.move, how many pages move, the page itself included, when it was requested.  Set by the server.
     attr_accessor :pages_moved
 
@@ -143,6 +146,7 @@ module UltracartClient
         :'item_count' => :'item_count',
         :'merchant_item_oid' => :'merchant_item_oid',
         :'new_path' => :'new_path',
+        :'order_ids' => :'order_ids',
         :'pages_moved' => :'pages_moved',
         :'path' => :'path',
         :'redirect_old_url' => :'redirect_old_url',
@@ -184,6 +188,7 @@ module UltracartClient
         :'item_count' => :'Integer',
         :'merchant_item_oid' => :'Integer',
         :'new_path' => :'String',
+        :'order_ids' => :'Array<String>',
         :'pages_moved' => :'Integer',
         :'path' => :'String',
         :'redirect_old_url' => :'String',
@@ -277,6 +282,12 @@ module UltracartClient
 
       if attributes.key?(:'new_path')
         self.new_path = attributes[:'new_path']
+      end
+
+      if attributes.key?(:'order_ids')
+        if (value = attributes[:'order_ids']).is_a?(Array)
+          self.order_ids = value
+        end
       end
 
       if attributes.key?(:'pages_moved')
@@ -391,6 +402,7 @@ module UltracartClient
           item_count == o.item_count &&
           merchant_item_oid == o.merchant_item_oid &&
           new_path == o.new_path &&
+          order_ids == o.order_ids &&
           pages_moved == o.pages_moved &&
           path == o.path &&
           redirect_old_url == o.redirect_old_url &&
@@ -419,7 +431,7 @@ module UltracartClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [affiliate_network_oid, after_step_uuid, attribute_names, blog_post_oid, branch_step_uuid, content_sha256, domain, esp_twilio_uuid, experiment_oid, ip, item_count, merchant_item_oid, new_path, pages_moved, path, redirect_old_url, request_sha256, rows_sha256, rule_count, segment_uuid, sequence_uuid, side, slot, step_uuid, tracking_provider, upsell_kind, upsell_oid, version, widget_id, winner_variation_number].hash
+      [affiliate_network_oid, after_step_uuid, attribute_names, blog_post_oid, branch_step_uuid, content_sha256, domain, esp_twilio_uuid, experiment_oid, ip, item_count, merchant_item_oid, new_path, order_ids, pages_moved, path, redirect_old_url, request_sha256, rows_sha256, rule_count, segment_uuid, sequence_uuid, side, slot, step_uuid, tracking_provider, upsell_kind, upsell_oid, version, widget_id, winner_variation_number].hash
     end
 
     # Builds the object from hash
