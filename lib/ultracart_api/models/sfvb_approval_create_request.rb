@@ -27,6 +27,9 @@ module UltracartClient
     # For a file.put_script write, the exact script to be written, at most 256 KB, and for a file.put_template write the exact template.  For tracking_html.put, the exact HTML the write will send, at most 256 KB.  UltraCart reviews it and keeps only its hash, so send the same bytes again on the write.  Leave it out for a revert, which names params.version.
     attr_accessor :content
 
+    # For content.translation_batch, exactly the rows the batch will send - the dry run's change rows, each with blog_post_oid or path, field, language, text and current_sha256.  UltraCart keeps only their hash.
+    attr_accessor :content_translation_rows
+
     # Optional.  The email of a colleague on this account who should decide the request instead of the person who signed in.  They must hold an admin permission that covers the action; they get an email with a link and decide with their own authenticator code.  Any colleague who can't be used is refused with sfvb.delegate_not_allowed, for every reason alike.  The approval stays yours to poll and use.
     attr_accessor :delegate_email
 
@@ -101,6 +104,7 @@ module UltracartClient
         :'comms_list_import' => :'comms_list_import',
         :'comms_settings' => :'comms_settings',
         :'content' => :'content',
+        :'content_translation_rows' => :'content_translation_rows',
         :'delegate_email' => :'delegate_email',
         :'experiment_start' => :'experiment_start',
         :'flow_backfill' => :'flow_backfill',
@@ -136,6 +140,7 @@ module UltracartClient
         :'comms_list_import' => :'SfvbCommsProviderImportRequest',
         :'comms_settings' => :'SfvbCommsSettingsUpdateRequest',
         :'content' => :'String',
+        :'content_translation_rows' => :'Array<SfvbContentTranslationBatchRow>',
         :'delegate_email' => :'String',
         :'experiment_start' => :'SfvbExperimentStartRequest',
         :'flow_backfill' => :'SfvbFlowBackfillRequest',
@@ -197,6 +202,12 @@ module UltracartClient
 
       if attributes.key?(:'content')
         self.content = attributes[:'content']
+      end
+
+      if attributes.key?(:'content_translation_rows')
+        if (value = attributes[:'content_translation_rows']).is_a?(Array)
+          self.content_translation_rows = value
+        end
       end
 
       if attributes.key?(:'delegate_email')
@@ -319,6 +330,7 @@ module UltracartClient
           comms_list_import == o.comms_list_import &&
           comms_settings == o.comms_settings &&
           content == o.content &&
+          content_translation_rows == o.content_translation_rows &&
           delegate_email == o.delegate_email &&
           experiment_start == o.experiment_start &&
           flow_backfill == o.flow_backfill &&
@@ -349,7 +361,7 @@ module UltracartClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [action, affiliate_network, comms_list_import, comms_settings, content, delegate_email, experiment_start, flow_backfill, item_attribute_rows, item_default_page_rows, item_preorder, item_preorder_children, item_pricing, item_translation_rows, item_variations, params, postcard_test_mail, reason, redirect_rows, segment_update, site_seo, smart_attribution, tracking_provider, transactional_email].hash
+      [action, affiliate_network, comms_list_import, comms_settings, content, content_translation_rows, delegate_email, experiment_start, flow_backfill, item_attribute_rows, item_default_page_rows, item_preorder, item_preorder_children, item_pricing, item_translation_rows, item_variations, params, postcard_test_mail, reason, redirect_rows, segment_update, site_seo, smart_attribution, tracking_provider, transactional_email].hash
     end
 
     # Builds the object from hash

@@ -3490,6 +3490,81 @@ module UltracartClient
       return data, status_code, headers
     end
 
+    # Check hand translations across many blog posts without storing them
+    # Checks up to 100 rows on up to 25 blog posts and answers each as change, skipped_hand (a hand translation is already there), not_found or invalid, with what shoppers see now and a current_sha256, plus a plan_hash over the change rows.  Stores nothing. 
+    # @param storefront_oid [Integer] 
+    # @param content_translation_batch_request [SfvbContentTranslationBatchRequest] The rows
+    # @param [Hash] opts the optional parameters
+    # @return [SfvbContentTranslationBatchResponse]
+    def dry_run_sfvb_blog_post_translation_batch(storefront_oid, content_translation_batch_request, opts = {})
+      data, _status_code, _headers = dry_run_sfvb_blog_post_translation_batch_with_http_info(storefront_oid, content_translation_batch_request, opts)
+      data
+    end
+
+    # Check hand translations across many blog posts without storing them
+    # Checks up to 100 rows on up to 25 blog posts and answers each as change, skipped_hand (a hand translation is already there), not_found or invalid, with what shoppers see now and a current_sha256, plus a plan_hash over the change rows.  Stores nothing. 
+    # @param storefront_oid [Integer] 
+    # @param content_translation_batch_request [SfvbContentTranslationBatchRequest] The rows
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(SfvbContentTranslationBatchResponse, Integer, Hash)>] SfvbContentTranslationBatchResponse data, response status code and response headers
+    def dry_run_sfvb_blog_post_translation_batch_with_http_info(storefront_oid, content_translation_batch_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SfvbApi.dry_run_sfvb_blog_post_translation_batch ...'
+      end
+      # verify the required parameter 'storefront_oid' is set
+      if @api_client.config.client_side_validation && storefront_oid.nil?
+        fail ArgumentError, "Missing the required parameter 'storefront_oid' when calling SfvbApi.dry_run_sfvb_blog_post_translation_batch"
+      end
+      # verify the required parameter 'content_translation_batch_request' is set
+      if @api_client.config.client_side_validation && content_translation_batch_request.nil?
+        fail ArgumentError, "Missing the required parameter 'content_translation_batch_request' when calling SfvbApi.dry_run_sfvb_blog_post_translation_batch"
+      end
+      # resource path
+      local_var_path = '/sfvb/storefronts/{storefront_oid}/blog_posts/translations/batch/dry_run'.sub('{' + 'storefront_oid' + '}', CGI.escape(storefront_oid.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      header_params['X-UltraCart-Api-Version'] = @api_client.select_header_api_version()
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json; charset=UTF-8'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(content_translation_batch_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SfvbContentTranslationBatchResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ultraCartOauth', 'ultraCartSimpleApiKey']
+
+      new_options = opts.merge(
+        :operation => :"SfvbApi.dry_run_sfvb_blog_post_translation_batch",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SfvbApi#dry_run_sfvb_blog_post_translation_batch\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Check attribute changes across many items without writing them
     # Checks up to 2,000 rows on up to 200 items, each with the single attribute update's checks, and answers every row as change, unchanged, stale (expected_value differs from the current value), not_found or invalid, with the current value and its current_sha256, plus a plan_hash over the change rows.  Writes nothing.  SEO attributes are refused; a batch never touches them or any attribute it does not name. 
     # @param storefront_oid [Integer] 
@@ -3711,6 +3786,81 @@ module UltracartClient
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: SfvbApi#dry_run_sfvb_item_translation_batch\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Check hand translations across many pages without storing them
+    # Checks up to 100 rows on up to 25 pages and answers each as change, skipped_hand (a hand translation is already there), not_found or invalid, with what shoppers see now and a current_sha256, plus a plan_hash over the change rows.  Stores nothing. 
+    # @param storefront_oid [Integer] 
+    # @param content_translation_batch_request [SfvbContentTranslationBatchRequest] The rows
+    # @param [Hash] opts the optional parameters
+    # @return [SfvbContentTranslationBatchResponse]
+    def dry_run_sfvb_page_translation_batch(storefront_oid, content_translation_batch_request, opts = {})
+      data, _status_code, _headers = dry_run_sfvb_page_translation_batch_with_http_info(storefront_oid, content_translation_batch_request, opts)
+      data
+    end
+
+    # Check hand translations across many pages without storing them
+    # Checks up to 100 rows on up to 25 pages and answers each as change, skipped_hand (a hand translation is already there), not_found or invalid, with what shoppers see now and a current_sha256, plus a plan_hash over the change rows.  Stores nothing. 
+    # @param storefront_oid [Integer] 
+    # @param content_translation_batch_request [SfvbContentTranslationBatchRequest] The rows
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(SfvbContentTranslationBatchResponse, Integer, Hash)>] SfvbContentTranslationBatchResponse data, response status code and response headers
+    def dry_run_sfvb_page_translation_batch_with_http_info(storefront_oid, content_translation_batch_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SfvbApi.dry_run_sfvb_page_translation_batch ...'
+      end
+      # verify the required parameter 'storefront_oid' is set
+      if @api_client.config.client_side_validation && storefront_oid.nil?
+        fail ArgumentError, "Missing the required parameter 'storefront_oid' when calling SfvbApi.dry_run_sfvb_page_translation_batch"
+      end
+      # verify the required parameter 'content_translation_batch_request' is set
+      if @api_client.config.client_side_validation && content_translation_batch_request.nil?
+        fail ArgumentError, "Missing the required parameter 'content_translation_batch_request' when calling SfvbApi.dry_run_sfvb_page_translation_batch"
+      end
+      # resource path
+      local_var_path = '/sfvb/storefronts/{storefront_oid}/pages/translations/batch/dry_run'.sub('{' + 'storefront_oid' + '}', CGI.escape(storefront_oid.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      header_params['X-UltraCart-Api-Version'] = @api_client.select_header_api_version()
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json; charset=UTF-8'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(content_translation_batch_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SfvbContentTranslationBatchResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ultraCartOauth', 'ultraCartSimpleApiKey']
+
+      new_options = opts.merge(
+        :operation => :"SfvbApi.dry_run_sfvb_page_translation_batch",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SfvbApi#dry_run_sfvb_page_translation_batch\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -5212,6 +5362,79 @@ module UltracartClient
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: SfvbApi#get_sfvb_blog_post\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Read a blog post's title, body and excerpt translations
+    # For the title, body and excerpt, the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the admin's translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change. 
+    # @param storefront_oid [Integer] 
+    # @param blog_post_oid [Integer] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :language 
+    # @return [SfvbContentTranslationsResponse]
+    def get_sfvb_blog_post_translations(storefront_oid, blog_post_oid, opts = {})
+      data, _status_code, _headers = get_sfvb_blog_post_translations_with_http_info(storefront_oid, blog_post_oid, opts)
+      data
+    end
+
+    # Read a blog post&#39;s title, body and excerpt translations
+    # For the title, body and excerpt, the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the admin&#39;s translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change. 
+    # @param storefront_oid [Integer] 
+    # @param blog_post_oid [Integer] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :language 
+    # @return [Array<(SfvbContentTranslationsResponse, Integer, Hash)>] SfvbContentTranslationsResponse data, response status code and response headers
+    def get_sfvb_blog_post_translations_with_http_info(storefront_oid, blog_post_oid, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SfvbApi.get_sfvb_blog_post_translations ...'
+      end
+      # verify the required parameter 'storefront_oid' is set
+      if @api_client.config.client_side_validation && storefront_oid.nil?
+        fail ArgumentError, "Missing the required parameter 'storefront_oid' when calling SfvbApi.get_sfvb_blog_post_translations"
+      end
+      # verify the required parameter 'blog_post_oid' is set
+      if @api_client.config.client_side_validation && blog_post_oid.nil?
+        fail ArgumentError, "Missing the required parameter 'blog_post_oid' when calling SfvbApi.get_sfvb_blog_post_translations"
+      end
+      # resource path
+      local_var_path = '/sfvb/storefronts/{storefront_oid}/blog_posts/{blog_post_oid}/translations'.sub('{' + 'storefront_oid' + '}', CGI.escape(storefront_oid.to_s)).sub('{' + 'blog_post_oid' + '}', CGI.escape(blog_post_oid.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'language'] = opts[:'language'] if !opts[:'language'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      header_params['X-UltraCart-Api-Version'] = @api_client.select_header_api_version()
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SfvbContentTranslationsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ultraCartOauth', 'ultraCartSimpleApiKey']
+
+      new_options = opts.merge(
+        :operation => :"SfvbApi.get_sfvb_blog_post_translations",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SfvbApi#get_sfvb_blog_post_translations\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -9770,6 +9993,76 @@ module UltracartClient
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: SfvbApi#get_sfvb_page_selectors\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Read a page's title, description and text attribute translations
+    # For the title, the description and each text or HTML page attribute with a value (field is the word attribute, a colon and the attribute's name), the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the admin's translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change.  A page attribute's translation shows only where the template renders it with getAttributeI18N. 
+    # @param storefront_oid [Integer] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :path 
+    # @option opts [String] :language 
+    # @return [SfvbContentTranslationsResponse]
+    def get_sfvb_page_translations(storefront_oid, opts = {})
+      data, _status_code, _headers = get_sfvb_page_translations_with_http_info(storefront_oid, opts)
+      data
+    end
+
+    # Read a page&#39;s title, description and text attribute translations
+    # For the title, the description and each text or HTML page attribute with a value (field is the word attribute, a colon and the attribute&#39;s name), the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the admin&#39;s translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change.  A page attribute&#39;s translation shows only where the template renders it with getAttributeI18N. 
+    # @param storefront_oid [Integer] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :path 
+    # @option opts [String] :language 
+    # @return [Array<(SfvbContentTranslationsResponse, Integer, Hash)>] SfvbContentTranslationsResponse data, response status code and response headers
+    def get_sfvb_page_translations_with_http_info(storefront_oid, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SfvbApi.get_sfvb_page_translations ...'
+      end
+      # verify the required parameter 'storefront_oid' is set
+      if @api_client.config.client_side_validation && storefront_oid.nil?
+        fail ArgumentError, "Missing the required parameter 'storefront_oid' when calling SfvbApi.get_sfvb_page_translations"
+      end
+      # resource path
+      local_var_path = '/sfvb/storefronts/{storefront_oid}/pages/translations'.sub('{' + 'storefront_oid' + '}', CGI.escape(storefront_oid.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'path'] = opts[:'path'] if !opts[:'path'].nil?
+      query_params[:'language'] = opts[:'language'] if !opts[:'language'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      header_params['X-UltraCart-Api-Version'] = @api_client.select_header_api_version()
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SfvbContentTranslationsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ultraCartOauth', 'ultraCartSimpleApiKey']
+
+      new_options = opts.merge(
+        :operation => :"SfvbApi.get_sfvb_page_translations",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SfvbApi#get_sfvb_page_translations\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -16173,6 +16466,94 @@ module UltracartClient
       return data, status_code, headers
     end
 
+    # Set or remove one hand translation of a blog post's title, body or excerpt
+    # Stores the text as a hand translation in the given language, the same way the admin's translation dialog saves.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  Needs sfvb_publish. 
+    # @param storefront_oid [Integer] 
+    # @param blog_post_oid [Integer] 
+    # @param if_match [String] hash_sha256 from the last read of the translations.  Required; 428 when absent, 412 when stale.
+    # @param blog_post_translation_write_request [SfvbContentTranslationWriteRequest] The translation
+    # @param [Hash] opts the optional parameters
+    # @return [SfvbContentTranslationsResponse]
+    def put_sfvb_blog_post_translation(storefront_oid, blog_post_oid, if_match, blog_post_translation_write_request, opts = {})
+      data, _status_code, _headers = put_sfvb_blog_post_translation_with_http_info(storefront_oid, blog_post_oid, if_match, blog_post_translation_write_request, opts)
+      data
+    end
+
+    # Set or remove one hand translation of a blog post&#39;s title, body or excerpt
+    # Stores the text as a hand translation in the given language, the same way the admin&#39;s translation dialog saves.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  Needs sfvb_publish. 
+    # @param storefront_oid [Integer] 
+    # @param blog_post_oid [Integer] 
+    # @param if_match [String] hash_sha256 from the last read of the translations.  Required; 428 when absent, 412 when stale.
+    # @param blog_post_translation_write_request [SfvbContentTranslationWriteRequest] The translation
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(SfvbContentTranslationsResponse, Integer, Hash)>] SfvbContentTranslationsResponse data, response status code and response headers
+    def put_sfvb_blog_post_translation_with_http_info(storefront_oid, blog_post_oid, if_match, blog_post_translation_write_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SfvbApi.put_sfvb_blog_post_translation ...'
+      end
+      # verify the required parameter 'storefront_oid' is set
+      if @api_client.config.client_side_validation && storefront_oid.nil?
+        fail ArgumentError, "Missing the required parameter 'storefront_oid' when calling SfvbApi.put_sfvb_blog_post_translation"
+      end
+      # verify the required parameter 'blog_post_oid' is set
+      if @api_client.config.client_side_validation && blog_post_oid.nil?
+        fail ArgumentError, "Missing the required parameter 'blog_post_oid' when calling SfvbApi.put_sfvb_blog_post_translation"
+      end
+      # verify the required parameter 'if_match' is set
+      if @api_client.config.client_side_validation && if_match.nil?
+        fail ArgumentError, "Missing the required parameter 'if_match' when calling SfvbApi.put_sfvb_blog_post_translation"
+      end
+      # verify the required parameter 'blog_post_translation_write_request' is set
+      if @api_client.config.client_side_validation && blog_post_translation_write_request.nil?
+        fail ArgumentError, "Missing the required parameter 'blog_post_translation_write_request' when calling SfvbApi.put_sfvb_blog_post_translation"
+      end
+      # resource path
+      local_var_path = '/sfvb/storefronts/{storefront_oid}/blog_posts/{blog_post_oid}/translations'.sub('{' + 'storefront_oid' + '}', CGI.escape(storefront_oid.to_s)).sub('{' + 'blog_post_oid' + '}', CGI.escape(blog_post_oid.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      header_params['X-UltraCart-Api-Version'] = @api_client.select_header_api_version()
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json; charset=UTF-8'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+      header_params[:'If-Match'] = if_match
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(blog_post_translation_write_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SfvbContentTranslationsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ultraCartOauth', 'ultraCartSimpleApiKey']
+
+      new_options = opts.merge(
+        :operation => :"SfvbApi.put_sfvb_blog_post_translation",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SfvbApi#put_sfvb_blog_post_translation\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Write a container stored outside the file system
     # Validation is mandatory and runs here regardless of whether the caller validated first.  The previous value is snapshotted before the write, so the change can be reverted.  Side effects the visual builder performs on save, such as upsell screenshot regeneration and email content review flagging, are applied too.  owner_type also says how owner_object_id is read; send itemid to address an item container by merchant item id rather than by oid.  Either way the history records the one canonical address, so a container written under one spelling is listed and reverted under the other. 
     # @param storefront_oid [Integer] 
@@ -17954,6 +18335,88 @@ module UltracartClient
       data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: SfvbApi#put_sfvb_page_settings\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Set or remove one hand translation of a page's title, description or text attribute
+    # Stores the text as a hand translation in the given language, the same way the admin's translation dialog saves.  The page is named by path in the body.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  Needs sfvb_publish. 
+    # @param storefront_oid [Integer] 
+    # @param if_match [String] hash_sha256 from the last read of the translations.  Required; 428 when absent, 412 when stale.
+    # @param page_translation_write_request [SfvbContentTranslationWriteRequest] The translation
+    # @param [Hash] opts the optional parameters
+    # @return [SfvbContentTranslationsResponse]
+    def put_sfvb_page_translation(storefront_oid, if_match, page_translation_write_request, opts = {})
+      data, _status_code, _headers = put_sfvb_page_translation_with_http_info(storefront_oid, if_match, page_translation_write_request, opts)
+      data
+    end
+
+    # Set or remove one hand translation of a page&#39;s title, description or text attribute
+    # Stores the text as a hand translation in the given language, the same way the admin&#39;s translation dialog saves.  The page is named by path in the body.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  Needs sfvb_publish. 
+    # @param storefront_oid [Integer] 
+    # @param if_match [String] hash_sha256 from the last read of the translations.  Required; 428 when absent, 412 when stale.
+    # @param page_translation_write_request [SfvbContentTranslationWriteRequest] The translation
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(SfvbContentTranslationsResponse, Integer, Hash)>] SfvbContentTranslationsResponse data, response status code and response headers
+    def put_sfvb_page_translation_with_http_info(storefront_oid, if_match, page_translation_write_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SfvbApi.put_sfvb_page_translation ...'
+      end
+      # verify the required parameter 'storefront_oid' is set
+      if @api_client.config.client_side_validation && storefront_oid.nil?
+        fail ArgumentError, "Missing the required parameter 'storefront_oid' when calling SfvbApi.put_sfvb_page_translation"
+      end
+      # verify the required parameter 'if_match' is set
+      if @api_client.config.client_side_validation && if_match.nil?
+        fail ArgumentError, "Missing the required parameter 'if_match' when calling SfvbApi.put_sfvb_page_translation"
+      end
+      # verify the required parameter 'page_translation_write_request' is set
+      if @api_client.config.client_side_validation && page_translation_write_request.nil?
+        fail ArgumentError, "Missing the required parameter 'page_translation_write_request' when calling SfvbApi.put_sfvb_page_translation"
+      end
+      # resource path
+      local_var_path = '/sfvb/storefronts/{storefront_oid}/pages/translations'.sub('{' + 'storefront_oid' + '}', CGI.escape(storefront_oid.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      header_params['X-UltraCart-Api-Version'] = @api_client.select_header_api_version()
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json; charset=UTF-8'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+      header_params[:'If-Match'] = if_match
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(page_translation_write_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SfvbContentTranslationsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ultraCartOauth', 'ultraCartSimpleApiKey']
+
+      new_options = opts.merge(
+        :operation => :"SfvbApi.put_sfvb_page_translation",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SfvbApi#put_sfvb_page_translation\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -20872,6 +21335,84 @@ module UltracartClient
       return data, status_code, headers
     end
 
+    # Store hand translations across many blog posts in one call
+    # Stores exactly the change rows of a dry run, given its plan_hash, each with its current_sha256, the same way the admin's translation dialog saves.  A row whose field gained a hand translation since the dry run is skipped, never overwritten, and one that changed otherwise is skipped as stale.  An apply stops starting new writes after about 40 seconds and answers the rows it did not reach as deferred.  Needs sfvb_publish and the approval of the person who signed in the CLI, an approved content.translation_batch request for exactly these rows in the Approval-Id header. 
+    # @param storefront_oid [Integer] 
+    # @param content_translation_batch_request [SfvbContentTranslationBatchRequest] The dry run&#39;s change rows and plan_hash
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :approval_id The approval_id of an approved content.translation_batch request for exactly these rows.  Required.  See POST /sfvb/approvals.
+    # @return [SfvbContentTranslationBatchResponse]
+    def update_sfvb_blog_post_translation_batch(storefront_oid, content_translation_batch_request, opts = {})
+      data, _status_code, _headers = update_sfvb_blog_post_translation_batch_with_http_info(storefront_oid, content_translation_batch_request, opts)
+      data
+    end
+
+    # Store hand translations across many blog posts in one call
+    # Stores exactly the change rows of a dry run, given its plan_hash, each with its current_sha256, the same way the admin&#39;s translation dialog saves.  A row whose field gained a hand translation since the dry run is skipped, never overwritten, and one that changed otherwise is skipped as stale.  An apply stops starting new writes after about 40 seconds and answers the rows it did not reach as deferred.  Needs sfvb_publish and the approval of the person who signed in the CLI, an approved content.translation_batch request for exactly these rows in the Approval-Id header. 
+    # @param storefront_oid [Integer] 
+    # @param content_translation_batch_request [SfvbContentTranslationBatchRequest] The dry run&#39;s change rows and plan_hash
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :approval_id The approval_id of an approved content.translation_batch request for exactly these rows.  Required.  See POST /sfvb/approvals.
+    # @return [Array<(SfvbContentTranslationBatchResponse, Integer, Hash)>] SfvbContentTranslationBatchResponse data, response status code and response headers
+    def update_sfvb_blog_post_translation_batch_with_http_info(storefront_oid, content_translation_batch_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SfvbApi.update_sfvb_blog_post_translation_batch ...'
+      end
+      # verify the required parameter 'storefront_oid' is set
+      if @api_client.config.client_side_validation && storefront_oid.nil?
+        fail ArgumentError, "Missing the required parameter 'storefront_oid' when calling SfvbApi.update_sfvb_blog_post_translation_batch"
+      end
+      # verify the required parameter 'content_translation_batch_request' is set
+      if @api_client.config.client_side_validation && content_translation_batch_request.nil?
+        fail ArgumentError, "Missing the required parameter 'content_translation_batch_request' when calling SfvbApi.update_sfvb_blog_post_translation_batch"
+      end
+      # resource path
+      local_var_path = '/sfvb/storefronts/{storefront_oid}/blog_posts/translations/batch'.sub('{' + 'storefront_oid' + '}', CGI.escape(storefront_oid.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      header_params['X-UltraCart-Api-Version'] = @api_client.select_header_api_version()
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json; charset=UTF-8'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+      header_params[:'Approval-Id'] = opts[:'approval_id'] if !opts[:'approval_id'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(content_translation_batch_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SfvbContentTranslationBatchResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ultraCartOauth', 'ultraCartSimpleApiKey']
+
+      new_options = opts.merge(
+        :operation => :"SfvbApi.update_sfvb_blog_post_translation_batch",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SfvbApi#update_sfvb_blog_post_translation_batch\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Change a campaign
     # A field left out keeps its value; memberships replaces the whole set.  The status is never changed here.  Send the hash_sha256 you read as If-Match.  A scheduled, sending or sent campaign needs sfvb_publish, and a change to a scheduled one applies to the send that is coming.  notes lists any emails a sending domain change put back to needing review. 
     # @param storefront_oid [Integer] 
@@ -22214,6 +22755,84 @@ module UltracartClient
       data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: SfvbApi#update_sfvb_library_entry\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Store hand translations across many pages in one call
+    # Stores exactly the change rows of a dry run, given its plan_hash, each with its current_sha256, the same way the admin's translation dialog saves.  A row whose field gained a hand translation since the dry run is skipped, never overwritten, and one that changed otherwise is skipped as stale.  An apply stops starting new writes after about 40 seconds and answers the rows it did not reach as deferred.  Needs sfvb_publish and the approval of the person who signed in the CLI, an approved content.translation_batch request for exactly these rows in the Approval-Id header. 
+    # @param storefront_oid [Integer] 
+    # @param content_translation_batch_request [SfvbContentTranslationBatchRequest] The dry run&#39;s change rows and plan_hash
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :approval_id The approval_id of an approved content.translation_batch request for exactly these rows.  Required.  See POST /sfvb/approvals.
+    # @return [SfvbContentTranslationBatchResponse]
+    def update_sfvb_page_translation_batch(storefront_oid, content_translation_batch_request, opts = {})
+      data, _status_code, _headers = update_sfvb_page_translation_batch_with_http_info(storefront_oid, content_translation_batch_request, opts)
+      data
+    end
+
+    # Store hand translations across many pages in one call
+    # Stores exactly the change rows of a dry run, given its plan_hash, each with its current_sha256, the same way the admin&#39;s translation dialog saves.  A row whose field gained a hand translation since the dry run is skipped, never overwritten, and one that changed otherwise is skipped as stale.  An apply stops starting new writes after about 40 seconds and answers the rows it did not reach as deferred.  Needs sfvb_publish and the approval of the person who signed in the CLI, an approved content.translation_batch request for exactly these rows in the Approval-Id header. 
+    # @param storefront_oid [Integer] 
+    # @param content_translation_batch_request [SfvbContentTranslationBatchRequest] The dry run&#39;s change rows and plan_hash
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :approval_id The approval_id of an approved content.translation_batch request for exactly these rows.  Required.  See POST /sfvb/approvals.
+    # @return [Array<(SfvbContentTranslationBatchResponse, Integer, Hash)>] SfvbContentTranslationBatchResponse data, response status code and response headers
+    def update_sfvb_page_translation_batch_with_http_info(storefront_oid, content_translation_batch_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SfvbApi.update_sfvb_page_translation_batch ...'
+      end
+      # verify the required parameter 'storefront_oid' is set
+      if @api_client.config.client_side_validation && storefront_oid.nil?
+        fail ArgumentError, "Missing the required parameter 'storefront_oid' when calling SfvbApi.update_sfvb_page_translation_batch"
+      end
+      # verify the required parameter 'content_translation_batch_request' is set
+      if @api_client.config.client_side_validation && content_translation_batch_request.nil?
+        fail ArgumentError, "Missing the required parameter 'content_translation_batch_request' when calling SfvbApi.update_sfvb_page_translation_batch"
+      end
+      # resource path
+      local_var_path = '/sfvb/storefronts/{storefront_oid}/pages/translations/batch'.sub('{' + 'storefront_oid' + '}', CGI.escape(storefront_oid.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      header_params['X-UltraCart-Api-Version'] = @api_client.select_header_api_version()
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json; charset=UTF-8'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+      header_params[:'Approval-Id'] = opts[:'approval_id'] if !opts[:'approval_id'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(content_translation_batch_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SfvbContentTranslationBatchResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ultraCartOauth', 'ultraCartSimpleApiKey']
+
+      new_options = opts.merge(
+        :operation => :"SfvbApi.update_sfvb_page_translation_batch",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SfvbApi#update_sfvb_page_translation_batch\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
