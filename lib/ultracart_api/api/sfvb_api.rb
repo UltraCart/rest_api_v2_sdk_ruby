@@ -1273,10 +1273,11 @@ module UltracartClient
     end
 
     # Save a fragment to the library
-    # Creates a private draft owned by the calling user.  The fragment is one widget and its children, and it must validate.  Images it references on this storefront are copied into the entry before this returns, so it installs anywhere with its images.  The fragment is scanned; card skimming or obfuscation signals are refused outright.  Nothing other merchants or shoppers see changes, so sfvb_write is enough.  Publish it to share it.  An optional screenshot takes a staged PNG key, exactly as the library screenshot endpoint does; a refused screenshot refuses the whole create. 
+    # Creates a private draft owned by the calling user.  The fragment is one widget and its children, and it must validate.  Images it references on this storefront are copied into the entry before this returns, so it installs anywhere with its images.  The fragment is scanned; card skimming or obfuscation signals are refused outright.  Nothing other merchants or shoppers see changes, so sfvb_write is enough.  Publish it to share it.  An optional screenshot takes a staged PNG key, exactly as the library screenshot endpoint does; a refused screenshot refuses the whole create.  dry_run runs every check and returns the entry that would be saved with a 200, without saving or copying anything. 
     # @param storefront_oid [Integer] 
     # @param library_entry [SfvbLibraryEntryRequest] The entry
     # @param [Hash] opts the optional parameters
+    # @option opts [Boolean] :dry_run 
     # @return [SfvbLibraryEntry]
     def create_sfvb_library_entry(storefront_oid, library_entry, opts = {})
       data, _status_code, _headers = create_sfvb_library_entry_with_http_info(storefront_oid, library_entry, opts)
@@ -1284,10 +1285,11 @@ module UltracartClient
     end
 
     # Save a fragment to the library
-    # Creates a private draft owned by the calling user.  The fragment is one widget and its children, and it must validate.  Images it references on this storefront are copied into the entry before this returns, so it installs anywhere with its images.  The fragment is scanned; card skimming or obfuscation signals are refused outright.  Nothing other merchants or shoppers see changes, so sfvb_write is enough.  Publish it to share it.  An optional screenshot takes a staged PNG key, exactly as the library screenshot endpoint does; a refused screenshot refuses the whole create. 
+    # Creates a private draft owned by the calling user.  The fragment is one widget and its children, and it must validate.  Images it references on this storefront are copied into the entry before this returns, so it installs anywhere with its images.  The fragment is scanned; card skimming or obfuscation signals are refused outright.  Nothing other merchants or shoppers see changes, so sfvb_write is enough.  Publish it to share it.  An optional screenshot takes a staged PNG key, exactly as the library screenshot endpoint does; a refused screenshot refuses the whole create.  dry_run runs every check and returns the entry that would be saved with a 200, without saving or copying anything. 
     # @param storefront_oid [Integer] 
     # @param library_entry [SfvbLibraryEntryRequest] The entry
     # @param [Hash] opts the optional parameters
+    # @option opts [Boolean] :dry_run 
     # @return [Array<(SfvbLibraryEntry, Integer, Hash)>] SfvbLibraryEntry data, response status code and response headers
     def create_sfvb_library_entry_with_http_info(storefront_oid, library_entry, opts = {})
       if @api_client.config.debugging
@@ -1306,6 +1308,7 @@ module UltracartClient
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'dry_run'] = opts[:'dry_run'] if !opts[:'dry_run'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -14002,10 +14005,11 @@ module UltracartClient
     end
 
     # Create a page
-    # Creates the page and its folder, the way the store admin's add page does.  The parent page must already exist, and the last part of the path may only contain letters, digits, hyphens and underscores - it is refused, not cleaned.  A path that already has a page is refused with a 409 and the code sfvb.page_exists.  Without a group_template the page inherits its parent's templates, or catalog_group.vm directly under the root.  Set attributes and images afterwards with the page attribute and image endpoints, and push the body to the page folder.  Always needs sfvb_publish, because the page is live as soon as it exists.  Deleting, moving and renaming pages stay in the store admin. 
+    # Creates the page and its folder, the way the store admin's add page does.  The parent page must already exist, and the last part of the path may only contain letters, digits, hyphens and underscores - it is refused, not cleaned.  A path that already has a page is refused with a 409 and the code sfvb.page_exists.  Without a group_template the page inherits its parent's templates, or catalog_group.vm directly under the root.  Set attributes and images afterwards with the page attribute and image endpoints, and push the body to the page folder.  Always needs sfvb_publish, because the page is live as soon as it exists.  Deleting, moving and renaming pages stay in the store admin.  dry_run runs every check and returns the page that would be created with a 200, without creating it. 
     # @param storefront_oid [Integer] 
     # @param page_create_request [SfvbPageCreateRequest] The page to create
     # @param [Hash] opts the optional parameters
+    # @option opts [Boolean] :dry_run 
     # @return [SfvbPageResponse]
     def insert_sfvb_page(storefront_oid, page_create_request, opts = {})
       data, _status_code, _headers = insert_sfvb_page_with_http_info(storefront_oid, page_create_request, opts)
@@ -14013,10 +14017,11 @@ module UltracartClient
     end
 
     # Create a page
-    # Creates the page and its folder, the way the store admin&#39;s add page does.  The parent page must already exist, and the last part of the path may only contain letters, digits, hyphens and underscores - it is refused, not cleaned.  A path that already has a page is refused with a 409 and the code sfvb.page_exists.  Without a group_template the page inherits its parent&#39;s templates, or catalog_group.vm directly under the root.  Set attributes and images afterwards with the page attribute and image endpoints, and push the body to the page folder.  Always needs sfvb_publish, because the page is live as soon as it exists.  Deleting, moving and renaming pages stay in the store admin. 
+    # Creates the page and its folder, the way the store admin&#39;s add page does.  The parent page must already exist, and the last part of the path may only contain letters, digits, hyphens and underscores - it is refused, not cleaned.  A path that already has a page is refused with a 409 and the code sfvb.page_exists.  Without a group_template the page inherits its parent&#39;s templates, or catalog_group.vm directly under the root.  Set attributes and images afterwards with the page attribute and image endpoints, and push the body to the page folder.  Always needs sfvb_publish, because the page is live as soon as it exists.  Deleting, moving and renaming pages stay in the store admin.  dry_run runs every check and returns the page that would be created with a 200, without creating it. 
     # @param storefront_oid [Integer] 
     # @param page_create_request [SfvbPageCreateRequest] The page to create
     # @param [Hash] opts the optional parameters
+    # @option opts [Boolean] :dry_run 
     # @return [Array<(SfvbPageResponse, Integer, Hash)>] SfvbPageResponse data, response status code and response headers
     def insert_sfvb_page_with_http_info(storefront_oid, page_create_request, opts = {})
       if @api_client.config.debugging
@@ -14035,6 +14040,7 @@ module UltracartClient
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'dry_run'] = opts[:'dry_run'] if !opts[:'dry_run'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -20283,13 +20289,15 @@ module UltracartClient
     end
 
     # Search the element library
-    # Known-good CJSON fragments a human already built out of real elements.  This is what a lint warning about a monolithic html element should point at - a warning that names a fragment solving the same problem is an instruction, where a warning on its own is only criticism.  Results are terse; fetch a single entry for its CJSON.  Narrow with a query parameter named after a facet, such as facet_purpose, whose value is the facet name, a colon and one of its options.  Besides element type and author, the facets include purpose, section, industry and style from library/taxonomy, and the search text matches those tags too.  Results follow the same rules as reading one entry, so others see published revisions only. 
+    # Known-good CJSON fragments a human already built out of real elements.  This is what a lint warning about a monolithic html element should point at - a warning that names a fragment solving the same problem is an instruction, where a warning on its own is only criticism.  Results are terse; fetch a single entry for its CJSON.  Narrow with a query parameter named after a facet, such as facet_purpose, whose value is the facet name, a colon and one of its options.  Besides element type and author, the facets include purpose, section, industry and style from library/taxonomy, and the search text matches those tags too.  label and external_key narrow to entries on your own merchant account carrying that label or key.  Results follow the same rules as reading one entry, so others see published revisions only. 
     # @param storefront_oid [Integer] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :segment 
     # @option opts [String] :search 
     # @option opts [Integer] :page_number 
     # @option opts [Integer] :results_per_page 
+    # @option opts [String] :label Only entries with this label, ignoring case
+    # @option opts [String] :external_key Only the entry with exactly this external key
     # @return [SfvbLibraryResponse]
     def search_sfvb_library(storefront_oid, opts = {})
       data, _status_code, _headers = search_sfvb_library_with_http_info(storefront_oid, opts)
@@ -20297,13 +20305,15 @@ module UltracartClient
     end
 
     # Search the element library
-    # Known-good CJSON fragments a human already built out of real elements.  This is what a lint warning about a monolithic html element should point at - a warning that names a fragment solving the same problem is an instruction, where a warning on its own is only criticism.  Results are terse; fetch a single entry for its CJSON.  Narrow with a query parameter named after a facet, such as facet_purpose, whose value is the facet name, a colon and one of its options.  Besides element type and author, the facets include purpose, section, industry and style from library/taxonomy, and the search text matches those tags too.  Results follow the same rules as reading one entry, so others see published revisions only. 
+    # Known-good CJSON fragments a human already built out of real elements.  This is what a lint warning about a monolithic html element should point at - a warning that names a fragment solving the same problem is an instruction, where a warning on its own is only criticism.  Results are terse; fetch a single entry for its CJSON.  Narrow with a query parameter named after a facet, such as facet_purpose, whose value is the facet name, a colon and one of its options.  Besides element type and author, the facets include purpose, section, industry and style from library/taxonomy, and the search text matches those tags too.  label and external_key narrow to entries on your own merchant account carrying that label or key.  Results follow the same rules as reading one entry, so others see published revisions only. 
     # @param storefront_oid [Integer] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :segment 
     # @option opts [String] :search 
     # @option opts [Integer] :page_number 
     # @option opts [Integer] :results_per_page 
+    # @option opts [String] :label Only entries with this label, ignoring case
+    # @option opts [String] :external_key Only the entry with exactly this external key
     # @return [Array<(SfvbLibraryResponse, Integer, Hash)>] SfvbLibraryResponse data, response status code and response headers
     def search_sfvb_library_with_http_info(storefront_oid, opts = {})
       if @api_client.config.debugging
@@ -20322,6 +20332,8 @@ module UltracartClient
       query_params[:'search'] = opts[:'search'] if !opts[:'search'].nil?
       query_params[:'page_number'] = opts[:'page_number'] if !opts[:'page_number'].nil?
       query_params[:'results_per_page'] = opts[:'results_per_page'] if !opts[:'results_per_page'].nil?
+      query_params[:'label'] = opts[:'label'] if !opts[:'label'].nil?
+      query_params[:'external_key'] = opts[:'external_key'] if !opts[:'external_key'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}

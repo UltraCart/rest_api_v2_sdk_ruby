@@ -21,6 +21,12 @@ module UltracartClient
     # What the fragment is for, at most 1024 characters.
     attr_accessor :description
 
+    # Your own key for this entry in another system, such as a Figma component id.  At most 200 characters and unique among the entries you own.  Only your own account sees it.  On an update, leave this out to keep the stored key and send an empty string to clear it.
+    attr_accessor :external_key
+
+    # Your own labels, such as a project or funnel name.  At most 10, each at most 50 characters.  Only your own account sees them, and publishing never includes them.  On an update, leave this out to keep the stored labels and send an empty list to clear them.
+    attr_accessor :labels
+
     # Entry name, at most 100 characters.
     attr_accessor :name
 
@@ -39,6 +45,8 @@ module UltracartClient
       {
         :'cjson' => :'cjson',
         :'description' => :'description',
+        :'external_key' => :'external_key',
+        :'labels' => :'labels',
         :'name' => :'name',
         :'parameters' => :'parameters',
         :'screenshot' => :'screenshot',
@@ -57,6 +65,8 @@ module UltracartClient
       {
         :'cjson' => :'String',
         :'description' => :'String',
+        :'external_key' => :'String',
+        :'labels' => :'Array<String>',
         :'name' => :'String',
         :'parameters' => :'Array<SfvbLibraryParameter>',
         :'screenshot' => :'SfvbLibraryScreenshotRequest',
@@ -92,6 +102,16 @@ module UltracartClient
 
       if attributes.key?(:'description')
         self.description = attributes[:'description']
+      end
+
+      if attributes.key?(:'external_key')
+        self.external_key = attributes[:'external_key']
+      end
+
+      if attributes.key?(:'labels')
+        if (value = attributes[:'labels']).is_a?(Array)
+          self.labels = value
+        end
       end
 
       if attributes.key?(:'name')
@@ -137,6 +157,8 @@ module UltracartClient
       self.class == o.class &&
           cjson == o.cjson &&
           description == o.description &&
+          external_key == o.external_key &&
+          labels == o.labels &&
           name == o.name &&
           parameters == o.parameters &&
           screenshot == o.screenshot &&
@@ -153,7 +175,7 @@ module UltracartClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [cjson, description, name, parameters, screenshot, share_with_account, taxonomy].hash
+      [cjson, description, external_key, labels, name, parameters, screenshot, share_with_account, taxonomy].hash
     end
 
     # Builds the object from hash

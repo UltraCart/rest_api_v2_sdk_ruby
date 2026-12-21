@@ -8,7 +8,10 @@
 | **cjson** | **String** | The fragment&#39;s CJSON.  Omitted from search results to keep them terse; fetch a single entry to get it. | [optional] |
 | **content_manifest** | [**SfvbLibraryContentManifest**](SfvbLibraryContentManifest.md) |  | [optional] |
 | **description** | **String** | What this fragment is for. | [optional] |
+| **dry_run** | **Boolean** | True when this was a dry run.  Nothing was saved and library_oid is 0. | [optional] |
+| **external_key** | **String** | The owner&#39;s key for this entry in another system.  Present only for users on the owner&#39;s merchant account. | [optional] |
 | **hash_sha256** | **String** | Hash of the draft&#39;s writable fields.  Send it back as If-Match to update, delete or publish.  Present only for the owner. | [optional] |
+| **labels** | **Array&lt;String&gt;** | The owner&#39;s own labels.  Present only for users on the owner&#39;s merchant account. | [optional] |
 | **last_modified_dts** | **String** | When the draft was last saved, ISO 8601. | [optional] |
 | **library_oid** | **Integer** | Library entry oid. | [optional] |
 | **name** | **String** | Entry name. | [optional] |
@@ -40,7 +43,10 @@ instance = UltracartClient::SfvbLibraryEntry.new(
   cjson: null,
   content_manifest: null,
   description: null,
+  dry_run: null,
+  external_key: null,
   hash_sha256: null,
+  labels: null,
   last_modified_dts: null,
   library_oid: null,
   name: null,

@@ -26,8 +26,17 @@ module UltracartClient
     # What this fragment is for.
     attr_accessor :description
 
+    # True when this was a dry run.  Nothing was saved and library_oid is 0.
+    attr_accessor :dry_run
+
+    # The owner's key for this entry in another system.  Present only for users on the owner's merchant account.
+    attr_accessor :external_key
+
     # Hash of the draft's writable fields.  Send it back as If-Match to update, delete or publish.  Present only for the owner.
     attr_accessor :hash_sha256
+
+    # The owner's own labels.  Present only for users on the owner's merchant account.
+    attr_accessor :labels
 
     # When the draft was last saved, ISO 8601.
     attr_accessor :last_modified_dts
@@ -117,7 +126,10 @@ module UltracartClient
         :'cjson' => :'cjson',
         :'content_manifest' => :'content_manifest',
         :'description' => :'description',
+        :'dry_run' => :'dry_run',
+        :'external_key' => :'external_key',
         :'hash_sha256' => :'hash_sha256',
+        :'labels' => :'labels',
         :'last_modified_dts' => :'last_modified_dts',
         :'library_oid' => :'library_oid',
         :'name' => :'name',
@@ -153,7 +165,10 @@ module UltracartClient
         :'cjson' => :'String',
         :'content_manifest' => :'SfvbLibraryContentManifest',
         :'description' => :'String',
+        :'dry_run' => :'Boolean',
+        :'external_key' => :'String',
         :'hash_sha256' => :'String',
+        :'labels' => :'Array<String>',
         :'last_modified_dts' => :'String',
         :'library_oid' => :'Integer',
         :'name' => :'String',
@@ -214,8 +229,22 @@ module UltracartClient
         self.description = attributes[:'description']
       end
 
+      if attributes.key?(:'dry_run')
+        self.dry_run = attributes[:'dry_run']
+      end
+
+      if attributes.key?(:'external_key')
+        self.external_key = attributes[:'external_key']
+      end
+
       if attributes.key?(:'hash_sha256')
         self.hash_sha256 = attributes[:'hash_sha256']
+      end
+
+      if attributes.key?(:'labels')
+        if (value = attributes[:'labels']).is_a?(Array)
+          self.labels = value
+        end
       end
 
       if attributes.key?(:'last_modified_dts')
@@ -339,7 +368,10 @@ module UltracartClient
           cjson == o.cjson &&
           content_manifest == o.content_manifest &&
           description == o.description &&
+          dry_run == o.dry_run &&
+          external_key == o.external_key &&
           hash_sha256 == o.hash_sha256 &&
+          labels == o.labels &&
           last_modified_dts == o.last_modified_dts &&
           library_oid == o.library_oid &&
           name == o.name &&
@@ -371,7 +403,7 @@ module UltracartClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [bookmarked, cjson, content_manifest, description, hash_sha256, last_modified_dts, library_oid, name, owned, parameters, published_revision_number, referenced_files, retired, revision_number, screenshot_height, screenshot_key, screenshot_sha256, screenshot_stale, screenshot_width, share_with_account, shared_with, taxonomy, thumbnail_key, visibility, widget_type].hash
+      [bookmarked, cjson, content_manifest, description, dry_run, external_key, hash_sha256, labels, last_modified_dts, library_oid, name, owned, parameters, published_revision_number, referenced_files, retired, revision_number, screenshot_height, screenshot_key, screenshot_sha256, screenshot_stale, screenshot_width, share_with_account, shared_with, taxonomy, thumbnail_key, visibility, widget_type].hash
     end
 
     # Builds the object from hash

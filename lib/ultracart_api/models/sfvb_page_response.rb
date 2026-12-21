@@ -27,6 +27,9 @@ module UltracartClient
     # The page description, the text a page template renders as the page's description.  Omitted when empty.
     attr_accessor :description
 
+    # True when this was a dry run of a page create.  Nothing was created and catalog_group_oid is 0.
+    attr_accessor :dry_run
+
     # True when the page is left out of the sitemap and marked noindex.
     attr_accessor :exclude_from_sitemap
 
@@ -81,6 +84,7 @@ module UltracartClient
         :'blog_post_template' => :'blog_post_template',
         :'catalog_group_oid' => :'catalog_group_oid',
         :'description' => :'description',
+        :'dry_run' => :'dry_run',
         :'exclude_from_sitemap' => :'exclude_from_sitemap',
         :'group_template' => :'group_template',
         :'item_template' => :'item_template',
@@ -112,6 +116,7 @@ module UltracartClient
         :'blog_post_template' => :'String',
         :'catalog_group_oid' => :'Integer',
         :'description' => :'String',
+        :'dry_run' => :'Boolean',
         :'exclude_from_sitemap' => :'Boolean',
         :'group_template' => :'String',
         :'item_template' => :'String',
@@ -168,6 +173,10 @@ module UltracartClient
 
       if attributes.key?(:'description')
         self.description = attributes[:'description']
+      end
+
+      if attributes.key?(:'dry_run')
+        self.dry_run = attributes[:'dry_run']
       end
 
       if attributes.key?(:'exclude_from_sitemap')
@@ -261,6 +270,7 @@ module UltracartClient
           blog_post_template == o.blog_post_template &&
           catalog_group_oid == o.catalog_group_oid &&
           description == o.description &&
+          dry_run == o.dry_run &&
           exclude_from_sitemap == o.exclude_from_sitemap &&
           group_template == o.group_template &&
           item_template == o.item_template &&
@@ -288,7 +298,7 @@ module UltracartClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [attributes, blog_post_template, catalog_group_oid, description, exclude_from_sitemap, group_template, item_template, items_per_page, multimedia, page_type, path, redirect, redirect_warnings, review_template, sort_order, sort_order_child_groups, sort_order_child_items, title, visible, visible_dts].hash
+      [attributes, blog_post_template, catalog_group_oid, description, dry_run, exclude_from_sitemap, group_template, item_template, items_per_page, multimedia, page_type, path, redirect, redirect_warnings, review_template, sort_order, sort_order_child_groups, sort_order_child_items, title, visible, visible_dts].hash
     end
 
     # Builds the object from hash
