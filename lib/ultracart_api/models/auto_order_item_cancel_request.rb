@@ -24,7 +24,7 @@ module UltracartClient
     # Cancellation mode.  'end' soft-cancels the item by setting no_order_after_dts to the current time, preserving the row for reporting.  'remove' hard-deletes the item from the auto order.  Defaults to 'end' (the less destructive option) when omitted.
     attr_accessor :mode
 
-    # Date/time that will be used in an END mode (optional)
+    # Optional, mode 'end' only.  Date/time after which the item stops rebilling.  Defaults to now.  A date after the item's next shipment schedules the cancellation.  The item keeps rebilling until then, auto_order_update fires now, and auto_order_item_cancel fires once the date passes.  auto_order_item_cancel_scheduled fires only when the item is left with no future shipments.
     attr_accessor :no_orders_after_dts
 
     class EnumAttributeValidator

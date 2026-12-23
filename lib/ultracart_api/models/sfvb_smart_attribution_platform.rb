@@ -27,7 +27,7 @@ module UltracartClient
     # The integration's id, such as an affiliate network pixel's oid.  Null for a platform matched by name.  On a write it must be an id from platforms or available_platforms.
     attr_accessor :integration_id
 
-    # The platform, as Smart Attribution names it, up to 50 characters.
+    # The platform, as Smart Attribution names it, up to 50 characters.  A name of your own, with no integration_id, makes a custom platform, credited through its utm_sources.
     attr_accessor :integration_name
 
     # The credit this platform reports for an order it took no part in, 0 to 1.  0 when left out.
@@ -42,6 +42,9 @@ module UltracartClient
     # True when this platform uses its own originator, assist and closer split instead of the global one.  On a write, when left out, true if all three of its percentages are sent.
     attr_accessor :platform_type_override
 
+    # Comma separated utm_source values, or utm_source/utm_medium pairs, credited to this platform when nothing in recognized_sources matches the click.  Each part is 1 to 64 characters of a-z, 0-9 and . _ ~ + -; at most 50 entries on a platform and 200 on the storefront.  Not allowed on affiliate network pixel or excluded platforms.  On a write, left out keeps what is stored for the same platform; an empty string clears it.
+    attr_accessor :utm_sources
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -53,7 +56,8 @@ module UltracartClient
         :'non_participant_percent' => :'non_participant_percent',
         :'originator_percent' => :'originator_percent',
         :'platform_type' => :'platform_type',
-        :'platform_type_override' => :'platform_type_override'
+        :'platform_type_override' => :'platform_type_override',
+        :'utm_sources' => :'utm_sources'
       }
     end
 
@@ -73,7 +77,8 @@ module UltracartClient
         :'non_participant_percent' => :'Float',
         :'originator_percent' => :'Float',
         :'platform_type' => :'String',
-        :'platform_type_override' => :'Boolean'
+        :'platform_type_override' => :'Boolean',
+        :'utm_sources' => :'String'
       }
     end
 
@@ -133,6 +138,10 @@ module UltracartClient
       if attributes.key?(:'platform_type_override')
         self.platform_type_override = attributes[:'platform_type_override']
       end
+
+      if attributes.key?(:'utm_sources')
+        self.utm_sources = attributes[:'utm_sources']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -161,7 +170,8 @@ module UltracartClient
           non_participant_percent == o.non_participant_percent &&
           originator_percent == o.originator_percent &&
           platform_type == o.platform_type &&
-          platform_type_override == o.platform_type_override
+          platform_type_override == o.platform_type_override &&
+          utm_sources == o.utm_sources
     end
 
     # @see the `==` method
@@ -173,7 +183,7 @@ module UltracartClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [assist_percent, closer_percent, fire_on_rebill, integration_id, integration_name, non_participant_percent, originator_percent, platform_type, platform_type_override].hash
+      [assist_percent, closer_percent, fire_on_rebill, integration_id, integration_name, non_participant_percent, originator_percent, platform_type, platform_type_override, utm_sources].hash
     end
 
     # Builds the object from hash

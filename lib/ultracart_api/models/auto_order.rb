@@ -24,7 +24,7 @@ module UltracartClient
     # Auto order object identifier
     attr_accessor :auto_order_oid
 
-    # Cancel this auto order after X additional rebills
+    # Number of additional successful rebills before this auto order ends.  Each successful rebill reduces it by one; declines do not.  When it reaches 0 the auto order is disabled (enabled false, disabled_dts set, canceled_dts null) and auto_order_disable fires, not auto_order_cancel.  On update this field is always written from the request, so omitting it clears a pending count, so send the current value back unless you mean to change it.  UltraCart may set it to 1 itself to allow one final rebill attempt after payment retries are exhausted.
     attr_accessor :cancel_after_next_x_orders
 
     # True if the auto order was canceled because the customer purchased a downgrade item

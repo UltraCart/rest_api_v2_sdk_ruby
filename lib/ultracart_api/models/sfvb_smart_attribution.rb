@@ -39,11 +39,20 @@ module UltracartClient
     # disabled, report_only (decisions are recorded but every platform reports as before) or active (Smart Attribution decides whether each platform's conversion fires and what value it reports).
     attr_accessor :mode
 
+    # utm_source values treated as navigation within the storefront's own site, which take no credit.
+    attr_accessor :navigation_sources
+
     # The global originator credit, 0 to 1.  The three global percentages total exactly 1.
     attr_accessor :originator_percent
 
+    # The utm_medium values that count as paid for a recognized source with needs_paid_medium.
+    attr_accessor :paid_mediums
+
     # The configured platforms.
     attr_accessor :platforms
+
+    # Every click Smart Attribution recognizes on its own, in the order it checks them.  Click identifiers come first, then sources that need a paid medium, then the rest.  A click none of them match is credited by a platform's utm_sources, or counts as organic.
+    attr_accessor :recognized_sources
 
     # The storefront this configuration belongs to.
     attr_accessor :storefront_oid
@@ -59,8 +68,11 @@ module UltracartClient
         :'hash_sha256' => :'hash_sha256',
         :'lookback_days' => :'lookback_days',
         :'mode' => :'mode',
+        :'navigation_sources' => :'navigation_sources',
         :'originator_percent' => :'originator_percent',
+        :'paid_mediums' => :'paid_mediums',
         :'platforms' => :'platforms',
+        :'recognized_sources' => :'recognized_sources',
         :'storefront_oid' => :'storefront_oid'
       }
     end
@@ -81,8 +93,11 @@ module UltracartClient
         :'hash_sha256' => :'String',
         :'lookback_days' => :'Integer',
         :'mode' => :'String',
+        :'navigation_sources' => :'Array<String>',
         :'originator_percent' => :'Float',
+        :'paid_mediums' => :'Array<String>',
         :'platforms' => :'Array<SfvbSmartAttributionPlatform>',
+        :'recognized_sources' => :'Array<SfvbSmartAttributionRecognizedSource>',
         :'storefront_oid' => :'Integer'
       }
     end
@@ -142,13 +157,31 @@ module UltracartClient
         self.mode = attributes[:'mode']
       end
 
+      if attributes.key?(:'navigation_sources')
+        if (value = attributes[:'navigation_sources']).is_a?(Array)
+          self.navigation_sources = value
+        end
+      end
+
       if attributes.key?(:'originator_percent')
         self.originator_percent = attributes[:'originator_percent']
+      end
+
+      if attributes.key?(:'paid_mediums')
+        if (value = attributes[:'paid_mediums']).is_a?(Array)
+          self.paid_mediums = value
+        end
       end
 
       if attributes.key?(:'platforms')
         if (value = attributes[:'platforms']).is_a?(Array)
           self.platforms = value
+        end
+      end
+
+      if attributes.key?(:'recognized_sources')
+        if (value = attributes[:'recognized_sources']).is_a?(Array)
+          self.recognized_sources = value
         end
       end
 
@@ -183,8 +216,11 @@ module UltracartClient
           hash_sha256 == o.hash_sha256 &&
           lookback_days == o.lookback_days &&
           mode == o.mode &&
+          navigation_sources == o.navigation_sources &&
           originator_percent == o.originator_percent &&
+          paid_mediums == o.paid_mediums &&
           platforms == o.platforms &&
+          recognized_sources == o.recognized_sources &&
           storefront_oid == o.storefront_oid
     end
 
@@ -197,7 +233,7 @@ module UltracartClient
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [assist_percent, attribution_model, available_platforms, closer_percent, configured, hash_sha256, lookback_days, mode, originator_percent, platforms, storefront_oid].hash
+      [assist_percent, attribution_model, available_platforms, closer_percent, configured, hash_sha256, lookback_days, mode, navigation_sources, originator_percent, paid_mediums, platforms, recognized_sources, storefront_oid].hash
     end
 
     # Builds the object from hash

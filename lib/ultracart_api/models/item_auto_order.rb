@@ -42,7 +42,7 @@ module UltracartClient
     # The minimum rebill value that must be paid in order to not be charged the cancellation item.
     attr_accessor :auto_order_cancel_minimum_rebill_value
 
-    # List of downgrade items presented to customer service representatives
+    # List of downgrade items presented to customer service representatives, and to customers in My Account when the merchant allows customers to change subscription items
     attr_accessor :auto_order_downgrade_items
 
     # Day counts (1 to 365, at most 20) a customer may switch this auto-enrolled item to from MyAccount, for example [30, 60, 90].  Requires the advanced auto order settings to be enabled on the account.  Omit to leave unchanged; send an empty array to clear.
@@ -63,7 +63,7 @@ module UltracartClient
     # The user selectable schedules that are available
     attr_accessor :auto_order_schedules
 
-    # List of upgrade items presented to customer service representatives
+    # List of upgrade items presented to customer service representatives, and to customers in My Account when the merchant allows customers to change subscription items
     attr_accessor :auto_order_upgrade_items
 
     # True if this item uses a fixed upsell step schedule
